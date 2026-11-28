@@ -393,6 +393,193 @@ body {
 </head>
 <body>
 
+<header class="smart-hub-header">
+  <div class="smart-hub-bar">
+    <a href="#" class="smart-hub-brand">
+      <span class="smart-hub-moon" aria-hidden="true">☾</span>
+      <span>STUDENT SMART HUB</span>
+    </a>
+
+    <a href="#my-dream" class="smart-hub-dream-link">MY DREAM ROADMAP</a>
+
+    <button
+      type="button"
+      id="hamburgerToggleBtn"
+      class="hamburger-btn"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="hamburgerNavDrawer"
+      onclick="toggleHamburgerMenu()"
+    >
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+  </div>
+
+  <nav id="hamburgerNavDrawer" class="hamburger-drawer" aria-label="Main navigation" style="display: none;">
+    <ul class="hamburger-nav-list">
+      <li><a href="#bscs-cpp" onclick="closeHamburgerMenu()">BSCS &amp; C++</a></li>
+      <li><a href="#discrete-math" onclick="closeHamburgerMenu()">DISCRETE MATH</a></li>
+      <li><a href="#economics" onclick="closeHamburgerMenu()">ECONOMICS</a></li>
+      <li><a href="#functional-english" onclick="closeHamburgerMenu()">FUNCTIONAL ENGLISH</a></li>
+      <li><a href="#korean-audio" onclick="closeHamburgerMenu()">KOREAN AUDIO</a></li>
+      <li><a href="#korean-mcqs" onclick="closeHamburgerMenu()">KOREAN MCQS</a></li>
+      <li><a href="#hardware-lab" onclick="closeHamburgerMenu()">HARDWARE LAB</a></li>
+      <li><a href="#freelance-cv" onclick="closeHamburgerMenu()">FREELANCE CV</a></li>
+      <li><a href="#my-dream" onclick="closeHamburgerMenu()">MY DREAM ROADMAP</a></li>
+    </ul>
+  </nav>
+
+  <style>
+    .smart-hub-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #240046 !important;
+      border-bottom: 1px solid #9d4edd !important;
+    }
+
+    .smart-hub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background-color: #240046 !important;
+    }
+
+    .smart-hub-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #e0aaff !important;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.3px;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .smart-hub-moon {
+      color: #c77dff !important;
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .smart-hub-dream-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background-color: #3c096c !important;
+      border: 1px solid #9d4edd !important;
+      color: #e0aaff !important;
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .smart-hub-dream-link:hover {
+      background-color: #5a189a !important;
+      border-color: #c77dff !important;
+      color: #f3d5ff !important;
+    }
+
+    .hamburger-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3.5px;
+      width: auto;
+      min-width: 0;
+      padding: 7px 9px;
+      background-color: #5a189a !important;
+      border: 1px solid #c77dff !important;
+      border-radius: 7px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .hamburger-btn:hover {
+      background-color: #7b2cbf !important;
+      border-color: #e0aaff !important;
+    }
+
+    .hamburger-line {
+      display: block;
+      width: 16px;
+      height: 2px;
+      background-color: #e0aaff !important;
+      border-radius: 2px;
+    }
+
+    .hamburger-drawer {
+      background-color: #3c096c !important;
+      border-top: 1px solid #9d4edd !important;
+      padding: 10px;
+    }
+
+    .hamburger-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hamburger-nav-list li a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background-color: #5a189a !important;
+      color: #e0aaff !important;
+      border: 1px solid #9d4edd !important;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .hamburger-nav-list li a:hover {
+      background-color: #7b2cbf !important;
+      border-color: #e0aaff !important;
+      color: #f3d5ff !important;
+    }
+  </style>
+
+  <script>
+    function toggleHamburgerMenu() {
+      const drawer = document.getElementById("hamburgerNavDrawer");
+      const btn = document.getElementById("hamburgerToggleBtn");
+      const isHidden = drawer.style.display === "none";
+      drawer.style.display = isHidden ? "block" : "none";
+      btn.setAttribute("aria-expanded", isHidden ? "true" : "false");
+    }
+
+    function closeHamburgerMenu() {
+      const drawer = document.getElementById("hamburgerNavDrawer");
+      const btn = document.getElementById("hamburgerToggleBtn");
+      drawer.style.display = "none";
+      btn.setAttribute("aria-expanded", "false");
+    }
+  </script>
+</header>
+
+
+
+
+
+
+
+
        <!-- TOP NAVBAR -->
     <nav class="navbar">
         <div class="nav-brand">🌙 STUDENT SMART HUB</div>
@@ -404,8 +591,6 @@ body {
             <li><a href="#korean-audio">KOREAN AUDIO</a></li>
             <li><a href="#korean-mcqs">KOREAN MCQS</a></li>
             <li><a href="#hardware-lab">🛠️ HARDWARE LAB</a></li>
-<li><a href="./Untitled%20document.pdf" target="_blank">FREELANCE CV</a></li>
-
 
         <li><a href="#dream">MY DREAM</a></li>
 
