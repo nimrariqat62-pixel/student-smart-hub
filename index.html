@@ -406,6 +406,279 @@ body {
     <li><a href="#dream">MY DREAM</a></li>
 <li class="hub-3line-item"><a href="#menu" id="hubThreeLinesMenu" class="hub-3lines-plain" aria-label="Menu"><b class="hub-3line-bar"></b><b class="hub-3line-bar"></b><b class="hub-3line-bar"></b></a></li>
 <style>.hub-3line-item{display:inline-flex;align-items:center;vertical-align:middle}.hub-3lines-plain{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 6px;background:transparent;border:none;text-decoration:none;cursor:pointer}.hub-3lines-plain:hover .hub-3line-bar{background-color:#9d4edd}.hub-3line-bar{display:block;width:18px;height:2px;background-color:#7b2cbf;border-radius:2px}</style>
+<div id="hubPurpleMenu" class="hub-purple-panel" role="dialog" aria-label="Smart Hub Menu">
+  <div class="hub-pm-top">
+    <b class="hub-pm-title">💜 PURPLE HUB MENU</b>
+    <button type="button" id="hubPmClose" class="hub-pm-close" aria-label="Close">✕</button>
+  </div>
+
+  <div class="hub-pm-card">
+    <div class="hub-pm-head">Destination Steps (Day by Day) — <b id="pmDestPct">0%</b></div>
+    <ul id="pmDestList" class="hub-pm-list"></ul>
+    <div class="hub-pm-add">
+      <input type="text" id="pmDestInp" class="hub-pm-inp" placeholder="Day step add karein...">
+      <button type="button" id="pmDestBtn" class="hub-pm-btn">+</button>
+    </div>
+  </div>
+
+  <div class="hub-pm-card">
+    <div class="hub-pm-head">Study Tracker — <b id="pmStudyPct">0%</b></div>
+    <ul id="pmStudyList" class="hub-pm-list"></ul>
+    <div class="hub-pm-add">
+      <input type="text" id="pmStudyInp" class="hub-pm-inp" placeholder="Study topic add karein...">
+      <button type="button" id="pmStudyBtn" class="hub-pm-btn">+</button>
+    </div>
+  </div>
+
+  <div class="hub-pm-card">
+    <div class="hub-pm-head">Tasks (Mon–Sat) &amp; Sunday Practical — <b id="pmTaskPct">0%</b></div>
+    <ul id="pmDayList" class="hub-pm-list"></ul>
+    <div class="hub-pm-sun">
+      <label class="hub-pm-item">
+        <input type="checkbox" id="pmSunChk">
+        <b>Sunday Practical Work Session Attendance</b>
+      </label>
+      <div id="pmSunStatus" class="hub-pm-sun-status">Status: Absent / Not Marked</div>
+    </div>
+  </div>
+
+  <div class="hub-pm-actions">
+    <button type="button" id="pmResetBtn" class="hub-pm-sec-btn">Reset Week</button>
+    <a href="#" id="pmTopLink" class="hub-pm-link">⬆️ Top</a>
+  </div>
+</div>
+
+<style>
+.hub-3line-item{position:relative}
+.hub-purple-panel{display:none;position:fixed;top:56px;right:10px;width:296px;max-width:92vw;max-height:78vh;overflow-y:auto;padding:10px;background:linear-gradient(180deg,#240046 0%,#150329 100%);border:2px solid #9d4edd;border-radius:12px;z-index:99999;box-shadow:0 14px 32px rgba(123,44,191,.45);color:#f3d5ff}
+.hub-purple-panel.is-open{display:block}
+.hub-pm-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid rgba(224,170,255,.25)}
+.hub-pm-title{font-size:12px;letter-spacing:.7px;color:#f3d5ff}
+.hub-pm-close{background:#7b2cbf;color:#fff;border:1px solid #e0aaff;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:bold;cursor:pointer}
+.hub-pm-close:hover{background:#9d4edd}
+.hub-pm-card{background:rgba(123,44,191,.22);border:1px solid rgba(224,170,255,.32);border-radius:9px;padding:8px;margin-bottom:8px}
+.hub-pm-head{font-size:12px;font-weight:bold;color:#e0aaff;margin-bottom:6px}
+.hub-pm-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.hub-pm-item{display:flex;align-items:center;gap:6px;font-size:12px;color:#f3d5ff;line-height:1.3}
+.hub-pm-item input[type="checkbox"]{accent-color:#9d4edd;cursor:pointer;flex-shrink:0}
+.hub-pm-done{text-decoration:line-through;opacity:.65}
+.hub-pm-del{margin-left:auto;background:transparent;border:none;color:#e0aaff;font-size:13px;font-weight:bold;cursor:pointer;padding:0 3px}
+.hub-pm-del:hover{color:#fff}
+.hub-pm-add{display:flex;gap:5px;margin-top:7px}
+.hub-pm-inp{flex:1;min-width:0;padding:5px 7px;font-size:11px;color:#fff;background:#100221;border:1px solid #9d4edd;border-radius:6px;outline:none}
+.hub-pm-inp:focus{border-color:#e0aaff}
+.hub-pm-btn{padding:5px 10px;font-size:12px;font-weight:bold;color:#fff;background:#7b2cbf;border:1px solid #e0aaff;border-radius:6px;cursor:pointer}
+.hub-pm-btn:hover{background:#9d4edd}
+.hub-pm-sun{margin-top:7px;padding-top:7px;border-top:1px solid rgba(224,170,255,.22)}
+.hub-pm-sun-status{font-size:11px;color:#e0aaff;margin-top:3px;padding-left:20px}
+.hub-pm-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:2px}
+.hub-pm-sec-btn{background:#3c096c;color:#f3d5ff;border:1px solid #c77dff;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:bold;cursor:pointer}
+.hub-pm-sec-btn:hover{background:#7b2cbf;color:#fff}
+.hub-pm-link{color:#e0aaff;font-size:11px;font-weight:bold;text-decoration:none;padding:4px 6px}
+.hub-pm-link:hover{color:#fff}
+</style>
+
+<script>
+(function(){
+  const KEY="ssh_purple_hub_v1";
+  const baseState={
+    dest:[
+      {id:"d1",text:"Day 1: BSCS & C++ foundation",done:false},
+      {id:"d2",text:"Day 2: DSA dry run & practice",done:false},
+      {id:"d3",text:"Day 3: Korean & scholarship step",done:false}
+    ],
+    study:[
+      {id:"s1",text:"Core concept & notes review",done:false},
+      {id:"s2",text:"Coding / MCQs daily session",done:false}
+    ],
+    days:[
+      {id:"mon",text:"Monday Task",done:false},
+      {id:"tue",text:"Tuesday Task",done:false},
+      {id:"wed",text:"Wednesday Task",done:false},
+      {id:"thu",text:"Thursday Task",done:false},
+      {id:"fri",text:"Friday Task",done:false},
+      {id:"sat",text:"Saturday Task",done:false}
+    ],
+    sundayPresent:false
+  };
+
+  function cloneBase(){
+    return JSON.parse(JSON.stringify(baseState));
+  }
+
+  let st;
+  try{
+    const saved=JSON.parse(localStorage.getItem(KEY));
+    st=saved&&typeof saved==="object"?{
+      dest:Array.isArray(saved.dest)?saved.dest:baseState.dest.slice(),
+      study:Array.isArray(saved.study)?saved.study:baseState.study.slice(),
+      days:Array.isArray(saved.days)&&saved.days.length?saved.days:baseState.days.slice(),
+      sundayPresent:Boolean(saved.sundayPresent)
+    }:cloneBase();
+  }catch(_){
+    st=cloneBase();
+  }
+
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify(st));}catch(_){}
+  }
+
+  function calc(arr){
+    if(!arr||!arr.length)return "0%";
+    return Math.round((arr.filter(x=>x.done).length/arr.length)*100)+"%";
+  }
+
+  const destUl=document.getElementById("pmDestList");
+  const studyUl=document.getElementById("pmStudyList");
+  const dayUl=document.getElementById("pmDayList");
+  const destPct=document.getElementById("pmDestPct");
+  const studyPct=document.getElementById("pmStudyPct");
+  const taskPct=document.getElementById("pmTaskPct");
+  const sunChk=document.getElementById("pmSunChk");
+  const sunStatus=document.getElementById("pmSunStatus");
+
+  function drawList(ul,arr,canDelete){
+    if(!ul)return;
+    ul.innerHTML="";
+    arr.forEach(item=>{
+      const li=document.createElement("li");
+      li.className="hub-pm-item";
+
+      const cb=document.createElement("input");
+      cb.type="checkbox";
+      cb.checked=Boolean(item.done);
+      cb.addEventListener("change",function(){
+        item.done=cb.checked;
+        save();
+        drawAll();
+      });
+
+      const txt=document.createElement("b");
+      txt.style.fontWeight="normal";
+      txt.textContent=item.text;
+      if(item.done)txt.className="hub-pm-done";
+
+      li.appendChild(cb);
+      li.appendChild(txt);
+
+      if(canDelete){
+        const del=document.createElement("button");
+        del.type="button";
+        del.className="hub-pm-del";
+        del.textContent="×";
+        del.title="Delete";
+        del.addEventListener("click",function(){
+          const idx=arr.findIndex(x=>x.id===item.id);
+          if(idx>-1){arr.splice(idx,1);save();drawAll();}
+        });
+        li.appendChild(del);
+      }
+      ul.appendChild(li);
+    });
+  }
+
+  function drawAll(){
+    drawList(destUl,st.dest,true);
+    drawList(studyUl,st.study,true);
+    drawList(dayUl,st.days,false);
+    if(destPct)destPct.textContent=calc(st.dest);
+    if(studyPct)studyPct.textContent=calc(st.study);
+    if(taskPct)taskPct.textContent=calc(st.days);
+    if(sunChk)sunChk.checked=Boolean(st.sundayPresent);
+    if(sunStatus){
+      sunStatus.textContent=st.sundayPresent
+        ?"Status: Present (Practical Session Attended)"
+        :"Status: Absent / Pending";
+    }
+  }
+
+  const dInp=document.getElementById("pmDestInp");
+  const dBtn=document.getElementById("pmDestBtn");
+  if(dBtn&&dInp){
+    dBtn.addEventListener("click",function(){
+      const val=dInp.value.trim();
+      if(!val)return;
+      st.dest.push({id:"d_"+Date.now(),text:val,done:false});
+      dInp.value="";
+      save();
+      drawAll();
+    });
+  }
+
+  const sInp=document.getElementById("pmStudyInp");
+  const sBtn=document.getElementById("pmStudyBtn");
+  if(sBtn&&sInp){
+    sBtn.addEventListener("click",function(){
+      const val=sInp.value.trim();
+      if(!val)return;
+      st.study.push({id:"s_"+Date.now(),text:val,done:false});
+      sInp.value="";
+      save();
+      drawAll();
+    });
+  }
+
+  if(sunChk){
+    sunChk.addEventListener("change",function(){
+      st.sundayPresent=sunChk.checked;
+      save();
+      drawAll();
+    });
+  }
+
+  const resetBtn=document.getElementById("pmResetBtn");
+  if(resetBtn){
+    resetBtn.addEventListener("click",function(){
+      st.dest.forEach(x=>x.done=false);
+      st.study.forEach(x=>x.done=false);
+      st.days.forEach(x=>x.done=false);
+      st.sundayPresent=false;
+      save();
+      drawAll();
+    });
+  }
+
+  const topLink=document.getElementById("pmTopLink");
+  if(topLink){
+    topLink.addEventListener("click",function(e){
+      e.preventDefault();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  }
+
+  const trig=document.getElementById("hubThreeLinesMenu");
+  const panel=document.getElementById("hubPurpleMenu");
+  const closeBtn=document.getElementById("hubPmClose");
+
+  if(trig&&panel){
+    trig.addEventListener("click",function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      const open=panel.classList.toggle("is-open");
+      trig.setAttribute("aria-expanded",open?"true":"false");
+    });
+  }
+  if(closeBtn&&panel){
+    closeBtn.addEventListener("click",function(e){
+      e.stopPropagation();
+      panel.classList.remove("is-open");
+      if(trig)trig.setAttribute("aria-expanded","false");
+    });
+  }
+  if(panel){
+    panel.addEventListener("click",function(e){
+      e.stopPropagation();
+    });
+  }
+  document.addEventListener("click",function(){
+    if(panel)panel.classList.remove("is-open");
+    if(trig)trig.setAttribute("aria-expanded","false");
+  });
+
+  drawAll();
+})();
+</script>
+
 
   </ul>
 </nav>
