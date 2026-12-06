@@ -404,143 +404,107 @@ body {
     <li><a href="#korean-mcqs">KOREAN MCQS</a></li>
     <li><a href="#hardware-lab">🛠️ HARDWARE LAB</a></li>
     <li><a href="#dream">MY DREAM</a></li>
+<div id="purpleHubBox" style="width:100%; max-width:720px; margin:12px auto; font-family:sans-serif; color:#ffffff; box-sizing:border-box;">
 
-<!-- 3-LINE TRIGGER (PLACE INSIDE YOUR NAVBAR <ul>) -->
-<div id="phNavTriggerWrap" style="display:inline-flex; align-items:center; vertical-align:middle;">
-  <button type="button" onclick="phOpenPanel()" aria-label="Menu" style="background:transparent; border:none; padding:4px 6px; cursor:pointer; display:inline-flex; flex-direction:column; gap:4px;">
-    <b style="display:block; width:18px; height:2px; background:#c77dff; border-radius:2px;"></b>
-    <b style="display:block; width:18px; height:2px; background:#c77dff; border-radius:2px;"></b>
-    <b style="display:block; width:18px; height:2px; background:#c77dff; border-radius:2px;"></b>
-  </button>
-</div>
+  <div style="background:linear-gradient(135deg,#240046 0%,#5a189a 100%); border:1px solid #7b2cbf; border-radius:12px; padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; box-sizing:border-box;">
+    <div style="font-size:15px; font-weight:800; color:#ffffff;">
+      STUDENT SMART HUB • Purple Hub 💜
+    </div>
+    <button type="button" onclick="phToggleHubMenu()" style="background:#7b2cbf; color:#ffffff; border:1px solid #e0aaff; border-radius:8px; padding:7px 12px; font-size:13px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:8px;">
+      <b style="display:inline-flex; flex-direction:column; gap:3px;">
+        <i style="display:block; width:14px; height:2px; background:#ffffff; border-radius:2px;"></i>
+        <i style="display:block; width:14px; height:2px; background:#ffffff; border-radius:2px;"></i>
+        <i style="display:block; width:14px; height:2px; background:#ffffff; border-radius:2px;"></i>
+      </b>
+      <b style="font-weight:700;">Menu</b>
+    </button>
+  </div>
 
-<!-- COMPLETE PURPLE HUB OVERLAY (PLACE OUTSIDE </nav>) -->
-<div id="phOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(10,0,20,0.85); z-index:99999; overflow-y:auto; padding:14px; box-sizing:border-box; font-family:sans-serif; color:#ffffff;">
-  <div style="width:100%; max-width:540px; margin:10px auto; background:#190030; border:2px solid #7b2cbf; border-radius:16px; overflow:hidden; box-shadow:0 12px 32px rgba(123,44,191,0.55);">
+  <div id="phHubMenuBar" style="display:none; margin-top:8px; background:#240046; border:1px solid #9d4edd; border-radius:12px; padding:10px; flex-wrap:wrap; gap:8px; align-items:center; box-sizing:border-box;">
+    <a href="#korean-20" onclick="phOpenSection('korean'); return false;" style="background:#3c096c; color:#ffffff; text-decoration:none; padding:8px 12px; border-radius:8px; border:1px solid #7b2cbf; font-size:13px; font-weight:700;">
+      Korean 20 Advanced MCQs
+    </a>
+    <a href="#achievements" onclick="phOpenSection('achievements'); return false;" style="background:#3c096c; color:#ffffff; text-decoration:none; padding:8px 12px; border-radius:8px; border:1px solid #7b2cbf; font-size:13px; font-weight:700;">
+      Achievements
+    </a>
+    <a href="#study-tracker" onclick="phOpenSection('tracker'); return false;" style="background:#3c096c; color:#ffffff; text-decoration:none; padding:8px 12px; border-radius:8px; border:1px solid #7b2cbf; font-size:13px; font-weight:700;">
+      Study Tracker
+    </a>
+    <a href="#destination-steps" onclick="phOpenSection('destination'); return false;" style="background:#3c096c; color:#ffffff; text-decoration:none; padding:8px 12px; border-radius:8px; border:1px solid #7b2cbf; font-size:13px; font-weight:700;">
+      Destination Steps
+    </a>
+  </div>
 
-    <!-- FRONT PATTI: PURPLE HUB + PURPLE HEART -->
-    <div style="background:linear-gradient(135deg,#240046 0%,#7b2cbf 100%); padding:14px 16px; display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #c77dff;">
-      <div style="font-size:19px; font-weight:800; color:#ffffff; letter-spacing:0.4px;">
-        Purple Hub 💜
-      </div>
-      <button type="button" onclick="phClosePanel()" style="background:#240046; color:#ffffff; border:1px solid #e0aaff; border-radius:8px; padding:5px 12px; font-size:13px; font-weight:700; cursor:pointer;">
+  <div id="phHubPanel" style="display:none; margin-top:10px; background:#190030; border:2px solid #7b2cbf; border-radius:14px; padding:16px; box-sizing:border-box;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding-bottom:8px; border-bottom:1px solid #5a189a;">
+      <div id="phPanelTitle" style="font-size:16px; font-weight:800; color:#f3e8ff;">Purple Hub 💜</div>
+      <button type="button" onclick="phClosePanel()" style="background:#3c096c; color:#ffffff; border:1px solid #c77dff; border-radius:7px; padding:5px 10px; font-size:12px; font-weight:700; cursor:pointer;">
         Close
       </button>
     </div>
 
-    <!-- MAIN MENU: SAARE TEXT LINKS -->
-    <div id="phMenuLinks" style="padding:18px 16px; display:flex; flex-direction:column; gap:10px;">
-      <a href="#semester1" onclick="phShowPage('semester1'); return false;" style="display:block; background:#240046; color:#f3e8ff; text-decoration:none; padding:13px 16px; border-radius:10px; border:1px solid #7b2cbf; font-size:15px; font-weight:700;">
-        Semester 1
-      </a>
-      <a href="#achievements" onclick="phShowPage('achievements'); return false;" style="display:block; background:#240046; color:#f3e8ff; text-decoration:none; padding:13px 16px; border-radius:10px; border:1px solid #7b2cbf; font-size:15px; font-weight:700;">
-        Achievements
-      </a>
-      <a href="#korean-mcqs" onclick="phShowPage('korean'); return false;" style="display:block; background:#240046; color:#f3e8ff; text-decoration:none; padding:13px 16px; border-radius:10px; border:1px solid #7b2cbf; font-size:15px; font-weight:700;">
-        10 Pages Advanced Korean
-      </a>
-      <a href="#study-tracker" onclick="phShowPage('tracker'); return false;" style="display:block; background:#240046; color:#f3e8ff; text-decoration:none; padding:13px 16px; border-radius:10px; border:1px solid #7b2cbf; font-size:15px; font-weight:700;">
-        Study Tracker
-      </a>
-      <a href="#destination" onclick="phShowPage('destination'); return false;" style="display:block; background:#240046; color:#f3e8ff; text-decoration:none; padding:13px 16px; border-radius:10px; border:1px solid #7b2cbf; font-size:15px; font-weight:700;">
-        Destination Steps
-      </a>
-    </div>
-
-    <!-- BACK BAR FOR INNER VIEWS -->
-    <div id="phInnerBack" style="display:none; background:#240046; padding:10px 16px; border-bottom:1px solid #7b2cbf;">
-      <button type="button" onclick="phGoMenu()" style="background:#5a189a; color:#ffffff; border:1px solid #c77dff; border-radius:8px; padding:6px 12px; font-size:13px; font-weight:700; cursor:pointer;">
-        Back to Purple Hub Menu
-      </button>
-    </div>
-
-    <!-- 1. SEMESTER 1 -->
-    <div id="phViewSemester1" style="display:none; padding:18px;">
-      <h3 style="margin:0 0 12px; font-size:18px; color:#ffffff;">Semester 1</h3>
-      <div style="display:flex; flex-direction:column; gap:10px;">
-        <div style="background:#240046; border:1px solid #7b2cbf; border-radius:10px; padding:12px;">
-          <div style="font-size:15px; font-weight:700; color:#f3e8ff; margin-bottom:4px;">Programming Fundamentals (C++)</div>
-          <p style="margin:0; font-size:13px; color:#e0aaff;">Logic building, loops, arrays, functions, and clean practice.</p>
-        </div>
-        <div style="background:#240046; border:1px solid #7b2cbf; border-radius:10px; padding:12px;">
-          <div style="font-size:15px; font-weight:700; color:#f3e8ff; margin-bottom:4px;">Core Computing &amp; Math Foundations</div>
-          <p style="margin:0; font-size:13px; color:#e0aaff;">Weekly notes, problem solving, and exam preparation.</p>
-        </div>
-        <div style="background:#240046; border:1px solid #7b2cbf; border-radius:10px; padding:12px;">
-          <div style="font-size:15px; font-weight:700; color:#f3e8ff; margin-bottom:4px;">Korean Language &amp; Daily Consistency</div>
-          <p style="margin:0; font-size:13px; color:#e0aaff;">Advanced reading, vocabulary, and study discipline.</p>
-        </div>
+    <div id="phSecKorean" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+        <div id="phKrProgress" style="background:#5a189a; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:700;">Question 1 of 20</div>
+        <div id="phKrScore" style="color:#e0aaff; font-size:13px; font-weight:700;">Score: 0 / 20</div>
+      </div>
+      <div id="phKrQuizCard" style="background:#240046; border:1px solid #9d4edd; border-radius:10px; padding:14px; box-sizing:border-box;">
+        <p id="phKrQuestion" style="margin:0 0 12px; font-size:15px; line-height:1.5; color:#ffffff; font-weight:700;"></p>
+        <div id="phKrOptions" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <p id="phKrFeedback" style="margin:10px 0 0; font-size:12px; color:#e0aaff; min-height:16px;"></p>
+      </div>
+      <div id="phKrResultCard" style="display:none; text-align:center; background:#240046; border:1px solid #9d4edd; border-radius:10px; padding:18px; box-sizing:border-box;">
+        <div style="font-size:17px; font-weight:800; margin-bottom:6px;">20 Advanced MCQs Completed!</div>
+        <p id="phKrFinalScore" style="margin:0 0 12px; color:#e0aaff; font-size:14px;"></p>
+        <button type="button" onclick="phRestartKorean()" style="background:#7b2cbf; color:#ffffff; border:1px solid #e0aaff; border-radius:8px; padding:8px 16px; font-size:13px; font-weight:700; cursor:pointer;">Restart</button>
       </div>
     </div>
 
-    <!-- 2. ACHIEVEMENTS -->
-    <div id="phViewAchievements" style="display:none; padding:18px;">
-      <h3 style="margin:0 0 12px; font-size:18px; color:#ffffff;">Achievements</h3>
-      <div style="background:linear-gradient(135deg,#3c096c 0%,#7b2cbf 100%); border:2px solid #9d4edd; border-radius:14px; overflow:hidden; color:#ffffff; box-shadow:0 8px 20px rgba(123,44,191,0.35);">
-        <div style="background:#5a189a; border-bottom:1px solid rgba(255,255,255,0.25); padding:9px 16px; font-size:12px; font-weight:800; letter-spacing:0.5px; color:#f3e8ff;">
+    <div id="phSecAchievements" style="display:none;">
+      <div style="background:linear-gradient(135deg,#3c096c 0%,#7b2cbf 100%); border:2px solid #9d4edd; border-radius:12px; overflow:hidden;">
+        <div style="background:#5a189a; border-bottom:1px solid rgba(255,255,255,0.25); padding:8px 14px; font-size:12px; font-weight:800; letter-spacing:0.5px; color:#f3e8ff;">
           MY ACHIEVEMENT • COURSERA
         </div>
-        <div style="padding:18px 20px 20px;">
-          <h3 style="margin:0 0 8px; color:#ffffff; font-size:18px; line-height:1.35;">
+        <div style="padding:16px;">
+          <div style="font-size:17px; font-weight:800; color:#ffffff; margin-bottom:6px;">
             AI Fundamentals Certificate from Google
-          </h3>
-          <p style="margin:0 0 16px; color:#e0aaff; font-size:14px; line-height:1.45;">
-            Verified achievement • Credential ID: 99FB2ONLORCI
+          </div>
+          <p style="margin:0 0 14px; color:#e0aaff; font-size:13px;">
+            Credential ID: 99FB2ONLORCI
           </p>
-          <a href="Coursera%2099FB2ONLORCI.pdf" target="_blank" style="display:inline-block; background:#ffffff; color:#5a189a; text-decoration:none; padding:10px 16px; border-radius:8px; font-size:14px; font-weight:700;">
-            View Certificate (PDF)
+          <a href="Coursera%2099FB2ONLORCI.pdf" target="_blank" style="display:inline-block; background:#ffffff; color:#5a189a; text-decoration:none; padding:9px 15px; border-radius:8px; font-size:13px; font-weight:700;">
+            Open Certificate (PDF)
           </a>
         </div>
       </div>
     </div>
 
-    <!-- 3. 10 PAGES ADVANCED LEVEL KOREAN (AUTO-NEXT) -->
-    <div id="phViewKorean" style="display:none; padding:18px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
-        <div id="phKrBadge" style="background:#5a189a; padding:5px 12px; border-radius:20px; font-size:12px; font-weight:700;">Page 1 of 10 • Advanced TOPIK II</div>
-        <div id="phKrScore" style="color:#e0aaff; font-size:13px; font-weight:700;">Score: 0 / 10</div>
+    <div id="phSecTracker" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="font-size:15px; font-weight:700; color:#f3e8ff;">Daily Study Tracker</div>
+        <div id="phTrPercent" style="background:#5a189a; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:700;">0% Done</div>
       </div>
-      <div id="phKrBox" style="background:#240046; border:1px solid #9d4edd; border-radius:12px; padding:15px;">
-        <h3 id="phKrQ" style="margin:0 0 12px; font-size:15px; color:#ffffff; line-height:1.5;"></h3>
-        <div id="phKrOpts" style="display:flex; flex-direction:column; gap:9px;"></div>
-        <p id="phKrHint" style="margin:10px 0 0; font-size:13px; color:#e0aaff; min-height:18px;"></p>
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <input type="text" id="phTrInput" placeholder="Enter study task..." style="flex:1; min-width:0; padding:9px 11px; border-radius:8px; border:1px solid #9d4edd; background:#240046; color:#ffffff; font-size:13px; outline:none; box-sizing:border-box;">
+        <button type="button" onclick="phAddTask()" style="background:#7b2cbf; color:#ffffff; border:none; padding:9px 14px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">Add</button>
       </div>
-      <div id="phKrEnd" style="display:none; text-align:center; background:#240046; border:1px solid #9d4edd; border-radius:12px; padding:18px;">
-        <h3 style="margin:0 0 8px; font-size:18px;">All 10 Advanced Pages Completed!</h3>
-        <p id="phKrRes" style="margin:0 0 14px; color:#e0aaff; font-size:14px;"></p>
-        <button type="button" onclick="phKrRestart()" style="background:#7b2cbf; color:#ffffff; border:1px solid #e0aaff; padding:9px 16px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">Restart Page 1</button>
-      </div>
+      <div id="phTrList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;"></div>
+      <button type="button" onclick="phResetTasks()" style="background:#3c096c; color:#ffffff; border:1px solid #c77dff; padding:7px 14px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;">Reset Tracker</button>
     </div>
 
-    <!-- 4. STUDY TRACKER WITH RESET -->
-    <div id="phViewTracker" style="display:none; padding:18px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0; font-size:17px; color:#ffffff;">Study Tracker</h3>
-        <div id="phTrPct" style="background:#5a189a; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:700;">0% Done</div>
-      </div>
-      <div style="display:flex; gap:8px; margin-bottom:12px;">
-        <input type="text" id="phTrInp" placeholder="Study topic likhein..." style="flex:1; min-width:0; padding:10px; border-radius:8px; border:1px solid #9d4edd; background:#240046; color:#ffffff; font-size:14px; outline:none;">
-        <button type="button" onclick="phAddItem()" style="background:#7b2cbf; color:#ffffff; border:none; padding:10px 14px; border-radius:8px; font-size:14px; font-weight:700; cursor:pointer;">Add</button>
-      </div>
-      <div id="phTrList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;"></div>
-      <button type="button" onclick="phResetTracker()" style="background:#3c096c; color:#ffffff; border:1px solid #c77dff; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">Reset Tracker</button>
-    </div>
-
-    <!-- 5. DESTINATION STEPS -->
-    <div id="phViewDestination" style="display:none; padding:18px;">
-      <h3 style="margin:0 0 12px; font-size:17px; color:#ffffff;">Destination Steps</h3>
-      <div style="display:flex; flex-direction:column; gap:10px;">
+    <div id="phSecDestination" style="display:none;">
+      <div style="display:flex; flex-direction:column; gap:8px;">
         <div style="background:#240046; border:1px solid #7b2cbf; border-radius:10px; padding:12px;">
-          <div style="font-size:14px; font-weight:700; color:#f3e8ff;">1. BSCS &amp; C++ Strong Foundation</div>
-          <p style="margin:4px 0 0; font-size:13px; color:#e0aaff;">Consistent coding, DSA practice, and verified certificates.</p>
+          <div style="font-size:14px; font-weight:700; color:#f3e8ff;">Step 1: BSCS and C++ Foundation</div>
+          <p style="margin:4px 0 0; font-size:13px; color:#e0aaff;">Consistent coding practice, problem solving, and certificates.</p>
         </div>
         <div style="background:#240046; border:1px solid #7b2cbf; border-radius:10px; padding:12px;">
-          <div style="font-size:14px; font-weight:700; color:#f3e8ff;">2. Advanced Korean &amp; TOPIK II</div>
-          <p style="margin:4px 0 0; font-size:13px; color:#e0aaff;">Daily 10-page advanced practice and academic vocabulary.</p>
+          <div style="font-size:14px; font-weight:700; color:#f3e8ff;">Step 2: Advanced Korean and TOPIK</div>
+          <p style="margin:4px 0 0; font-size:13px; color:#e0aaff;">Daily advanced MCQs, grammar, and vocabulary mastery.</p>
         </div>
         <div style="background:#240046; border:1px solid #7b2cbf; border-radius:10px; padding:12px;">
-          <div style="font-size:14px; font-weight:700; color:#f3e8ff;">3. Fully Funded Master's in Seoul</div>
-          <p style="margin:4px 0 0; font-size:13px; color:#e0aaff;">Scholarship portfolio and research preparation.</p>
+          <div style="font-size:14px; font-weight:700; color:#f3e8ff;">Step 3: Master's Scholarship in Seoul</div>
+          <p style="margin:4px 0 0; font-size:13px; color:#e0aaff;">Application preparation, documents, and milestones.</p>
         </div>
       </div>
     </div>
@@ -549,150 +513,167 @@ body {
 </div>
 
 <script>
-  function phOpenPanel() {
-    document.getElementById("phOverlay").style.display = "block";
-    phGoMenu();
+  function phToggleHubMenu() {
+    const m = document.getElementById("phHubMenuBar");
+    m.style.display = (m.style.display === "flex") ? "none" : "flex";
   }
+
   function phClosePanel() {
-    document.getElementById("phOverlay").style.display = "none";
+    document.getElementById("phHubPanel").style.display = "none";
   }
-  function phGoMenu() {
-    document.getElementById("phMenuLinks").style.display = "flex";
-    document.getElementById("phInnerBack").style.display = "none";
-    ["phViewSemester1", "phViewAchievements", "phViewKorean", "phViewTracker", "phViewDestination"].forEach(function(id) {
-      document.getElementById(id).style.display = "none";
-    });
-  }
-  function phShowPage(p) {
-    document.getElementById("phMenuLinks").style.display = "none";
-    document.getElementById("phInnerBack").style.display = "block";
-    const map = {
-      semester1: "phViewSemester1",
-      achievements: "phViewAchievements",
-      korean: "phViewKorean",
-      tracker: "phViewTracker",
-      destination: "phViewDestination"
+
+  function phOpenSection(sec) {
+    document.getElementById("phHubMenuBar").style.display = "none";
+    document.getElementById("phHubPanel").style.display = "block";
+    const titles = {
+      korean: "Korean 20 Advanced MCQs",
+      achievements: "Achievements",
+      tracker: "Study Tracker",
+      destination: "Destination Steps"
     };
-    Object.keys(map).forEach(function(k) {
-      document.getElementById(map[k]).style.display = (k === p) ? "block" : "none";
+    document.getElementById("phPanelTitle").textContent = titles[sec] || "Purple Hub 💜";
+    const ids = {
+      korean: "phSecKorean",
+      achievements: "phSecAchievements",
+      tracker: "phSecTracker",
+      destination: "phSecDestination"
+    };
+    Object.keys(ids).forEach(function(k) {
+      document.getElementById(ids[k]).style.display = (k === sec) ? "block" : "none";
     });
   }
 
-  const PH_TR_KEY = "purple_hub_single_tracker_v1";
-  const phInitTasks = [
-    { text: "Semester 1 C++ & Core Study", done: false },
-    { text: "10 Pages Advanced Korean MCQs", done: false },
+  const PH_KR_20 = [
+    { q: "1. '아무리 바쁘더라도 건강을 챙겨야 합니다.' What does '-더라도' mean?", opts: ["Even if / no matter how", "Because", "Until"], ans: 0 },
+    { q: "2. '기후 변화로 인해 피해가 늘고 있다.' What does '-(으)로 인해' mean?", opts: ["Despite", "Due to / because of", "Instead of"], ans: 1 },
+    { q: "3. '눈코 뜰 새 없이 바쁘다' means:", opts: ["Very sleepy", "Extremely busy with no time to spare", "Eye pain"], ans: 1 },
+    { q: "4. '이 문제는 혼자 해결하기에는 역부족이다.' What does '역부족' mean?", opts: ["Beyond one's capability / insufficient strength", "Very easy task", "Immediate solution"], ans: 0 },
+    { q: "5. '경제 성장이 둔화됨에 따라 실업률이 올랐다.' What does '둔화되다' mean?", opts: ["Grow rapidly", "Slow down / weaken", "Stay constant"], ans: 1 },
+    { q: "6. '객관적인 근거가 부족하다.' What does '객관적' mean?", opts: ["Personal opinion", "Objective / unbiased", "Imaginary"], ans: 1 },
+    { q: "7. '사태가 악화되기 전에 조치를 취해야 한다.' What does '조치를 취하다' mean?", opts: ["Take measures / take action", "Wait patiently", "Apologize"], ans: 0 },
+    { q: "8. '꾸준히 노력한 끝에 목표를 달성했다.' What does '-ㄴ 끝에' mean?", opts: ["At the start of", "At the end of / as a result of", "Without"], ans: 1 },
+    { q: "9. '윤리적 기준이 뒷받침되지 않는 한 위험할 수 있다.' What does '뒷받침되다' mean?", opts: ["Be backed up / supported", "Disappear", "Be hidden"], ans: 0 },
+    { q: "10. '위기 상황에서도 눈 하나 깜짝하지 않았다.' means:", opts: ["Did not flinch / stayed calm", "Fell asleep", "Closed eyes in pain"], ans: 0 },
+    { q: "11. '진퇴양난' refers to:", opts: ["A dilemma / caught between two difficulties", "Two birds with one stone", "Icing on the cake"], ans: 0 },
+    { q: "12. '연구 결과의 타당성을 확보해야 한다.' What does '타당성' mean?", opts: ["Validity / soundness", "Long delay", "Low cost"], ans: 0 },
+    { q: "13. '단기적 성과는 거두었을지언정 장기적 해결책은 아니다.' What does '-ㄹ지언정' mean?", opts: ["Even though / albeit", "Therefore", "Since"], ans: 0 },
+    { q: "14. '부작용을 초래할 우려가 크다.' What does '초래하다' mean?", opts: ["Bring about / cause", "Prevent", "Clean up"], ans: 0 },
+    { q: "15. '발 벗고 나서다' means:", opts: ["Step forward actively and wholeheartedly", "Take off shoes and go home", "Quit the job"], ans: 0 },
+    { q: "16. '비난 여론이 걷잡을 수 없이 거세졌다.' What does '걷잡을 수 없이' mean?", opts: ["Uncontrollably / rapidly", "Barely", "Once in a while"], ans: 0 },
+    { q: "17. '학업 성취도를 입증해야 마땅하다.' What does '입증하다' mean?", opts: ["Prove / substantiate", "Forget", "Deny"], ans: 0 },
+    { q: "18. '상반된 입장이 대립하고 있다.' What does '상반되다' mean?", opts: ["Contradictory / opposing", "Similar", "Easy"], ans: 0 },
+    { q: "19. '지속 가능한 발전을 추구한다.' What does '추구하다' mean?", opts: ["Pursue / seek", "Reject", "Abandon"], ans: 0 },
+    { q: "20. '장학금을 받기 위해 꾸준히 실력을 향상시키고 있다.' means:", opts: ["Steadily improving skills for a scholarship", "Scholarship was canceled", "Stopping study now"], ans: 0 }
+  ];
+
+  let phKrIdx = 0, phKrScore = 0, phKrLocked = false;
+
+  function phRenderKorean() {
+    phKrLocked = false;
+    document.getElementById("phKrProgress").textContent = "Question " + (phKrIdx + 1) + " of 20";
+    document.getElementById("phKrScore").textContent = "Score: " + phKrScore + " / 20";
+    document.getElementById("phKrFeedback").textContent = "";
+    document.getElementById("phKrQuestion").textContent = PH_KR_20[phKrIdx].q;
+
+    const opts = document.getElementById("phKrOptions");
+    opts.innerHTML = "";
+    PH_KR_20[phKrIdx].opts.forEach(function(txt, i) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = txt;
+      btn.style.cssText = "text-align:left; background:#140026; color:#ffffff; border:1px solid #7b2cbf; padding:10px 12px; border-radius:8px; font-size:13px; line-height:1.4; cursor:pointer;";
+      btn.onclick = function() {
+        if (phKrLocked) return;
+        phKrLocked = true;
+        if (i === PH_KR_20[phKrIdx].ans) {
+          phKrScore++;
+          btn.style.background = "#5a189a";
+          btn.style.borderColor = "#e0aaff";
+          document.getElementById("phKrFeedback").textContent = "Correct! Loading next question...";
+        } else {
+          btn.style.background = "#4a0e2e";
+          btn.style.borderColor = "#ff758f";
+          document.getElementById("phKrFeedback").textContent = "Incorrect. Loading next question...";
+        }
+        document.getElementById("phKrScore").textContent = "Score: " + phKrScore + " / 20";
+        setTimeout(function() {
+          phKrIdx++;
+          if (phKrIdx < PH_KR_20.length) {
+            phRenderKorean();
+          } else {
+            document.getElementById("phKrQuizCard").style.display = "none";
+            document.getElementById("phKrResultCard").style.display = "block";
+            document.getElementById("phKrFinalScore").textContent = "Final Score: " + phKrScore + " out of 20";
+          }
+        }, 650);
+      };
+      opts.appendChild(btn);
+    });
+  }
+
+  function phRestartKorean() {
+    phKrIdx = 0;
+    phKrScore = 0;
+    document.getElementById("phKrResultCard").style.display = "none";
+    document.getElementById("phKrQuizCard").style.display = "block";
+    phRenderKorean();
+  }
+
+  const PH_TR_KEY = "ph_study_tracker_clean_v1";
+  const PH_DEFAULT_TASKS = [
+    { text: "Korean 20 Advanced MCQs", done: false },
+    { text: "Study and Practice Session", done: false },
     { text: "Destination Steps Review", done: false }
   ];
-  let phTasks = JSON.parse(localStorage.getItem(PH_TR_KEY) || "null") || JSON.parse(JSON.stringify(phInitTasks));
+  let phTasks = JSON.parse(localStorage.getItem(PH_TR_KEY) || "null") || JSON.parse(JSON.stringify(PH_DEFAULT_TASKS));
 
   function phSaveTasks() { localStorage.setItem(PH_TR_KEY, JSON.stringify(phTasks)); }
 
   function phRenderTasks() {
-    const listEl = document.getElementById("phTrList");
-    const pctEl = document.getElementById("phTrPct");
-    listEl.innerHTML = "";
-    let d = 0;
+    const list = document.getElementById("phTrList");
+    const pct = document.getElementById("phTrPercent");
+    list.innerHTML = "";
+    let doneCount = 0;
     phTasks.forEach(function(item, idx) {
-      if (item.done) d++;
-      const lbl = document.createElement("label");
-      lbl.style.cssText = "display:flex; align-items:center; gap:10px; background:#240046; border:1px solid #7b2cbf; padding:10px 12px; border-radius:9px; cursor:pointer; font-size:14px;";
-      const cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.checked = item.done;
-      cb.style.accentColor = "#9d4edd";
-      cb.onchange = function() { phTasks[idx].done = cb.checked; phSaveTasks(); phRenderTasks(); };
-      const txt = document.createElement("div");
-      txt.textContent = item.text;
-      txt.style.textDecoration = item.done ? "line-through" : "none";
-      txt.style.opacity = item.done ? "0.65" : "1";
-      lbl.appendChild(cb);
-      lbl.appendChild(txt);
-      listEl.appendChild(lbl);
+      if (item.done) doneCount++;
+      const row = document.createElement("label");
+      row.style.cssText = "display:flex; align-items:center; gap:8px; background:#240046; border:1px solid #7b2cbf; padding:9px 12px; border-radius:8px; cursor:pointer; font-size:13px;";
+      const chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.checked = item.done;
+      chk.style.accentColor = "#9d4edd";
+      chk.onchange = function() { phTasks[idx].done = chk.checked; phSaveTasks(); phRenderTasks(); };
+      const lbl = document.createElement("div");
+      lbl.textContent = item.text;
+      lbl.style.textDecoration = item.done ? "line-through" : "none";
+      lbl.style.opacity = item.done ? "0.65" : "1";
+      row.appendChild(chk);
+      row.appendChild(lbl);
+      list.appendChild(row);
     });
-    pctEl.textContent = (phTasks.length ? Math.round((d / phTasks.length) * 100) : 0) + "% Done";
+    pct.textContent = (phTasks.length ? Math.round((doneCount / phTasks.length) * 100) : 0) + "% Done";
   }
 
-  function phAddItem() {
-    const inp = document.getElementById("phTrInp");
-    const v = inp.value.trim();
-    if (!v) return;
-    phTasks.push({ text: v, done: false });
+  function phAddTask() {
+    const inp = document.getElementById("phTrInput");
+    const val = inp.value.trim();
+    if (!val) return;
+    phTasks.push({ text: val, done: false });
     inp.value = "";
     phSaveTasks();
     phRenderTasks();
   }
 
-  function phResetTracker() {
-    phTasks = JSON.parse(JSON.stringify(phInitTasks));
+  function phResetTasks() {
+    phTasks = JSON.parse(JSON.stringify(PH_DEFAULT_TASKS));
     phSaveTasks();
     phRenderTasks();
   }
 
-  const phKrItems = [
-    { q: "Page 1/10: '아무리 뛰어난 기술이라도 윤리적 기준이 (        ) 사회에 해를 끼칠 수 있다.'", opts: ["뒷받침되지 않는 한 (unless supported by)", "뒷받침될 뿐만 아니라 (not only supported)", "뒷받침되는 바람에 (because supported)"], ans: 0 },
-    { q: "Page 2/10: '그는 위기 상황에서도 눈 하나 깜짝하지 않고 침착하게 대응했다.' — '눈 하나 깜짝하지 않다' means:", opts: ["전혀 놀라거나 동요하지 않다 (stay completely calm)", "졸려서 눈을 감다 (close eyes from sleep)", "앞을 못 보다 (cannot see)"], ans: 0 },
-    { q: "Page 3/10: '인공지능 기술이 급속도로 발전함에 (        ) 일자리 구조도 크게 변화하고 있다.'", opts: ["따라 (as / in accordance with)", "불구하고 (despite)", "대신에 (instead of)"], ans: 0 },
-    { q: "Page 4/10: '딜레마에 빠지다' ke sabse kareeb expression hai:", opts: ["진퇴양난 (caught in a dilemma)", "일석이조 (two birds with one stone)", "금상첨화 (icing on the cake)"], ans: 0 },
-    { q: "Page 5/10: '연구 결과가 객관적 타당성을 확보하기 위해서는 표본의 대표성이 중요하다.' — '타당성' means:", opts: ["이치에 맞는 옳은 성질 (validity / soundness)", "시간이 오래 걸림 (takes long time)", "비용이 적음 (low cost)"], ans: 0 },
-    { q: "Page 6/10: '그 정책은 단기적인 성과를 거두었을 (        ) 장기적인 해결책은 되지 못했다.'", opts: ["지언정 (even though / albeit)", "망정이지 (fortunately)", "ㄹ 리가 (cannot possibly)"], ans: 0 },
-    { q: "Page 7/10: '환경 규제를 완화할 경우 단기적 경제 활성화는 기대되나 생태계 파괴 우려가 크다.' — Main point:", opts: ["규제 완화는 경제적 이점과 생태계 파괴 위험을 함께 가진다", "규제를 없애면 즉시 모든 문제가 해결된다", "생태계 파괴는 경제와 무관하다"], ans: 0 },
-    { q: "Page 8/10: '발 벗고 나서다' idiom ka sahi matlab:", opts: ["어떤 일에 매우 적극적으로 나서다 (step forward wholeheartedly)", "신발을 잃어버리다 (lose shoes)", "일을 포기하다 (give up)"], ans: 0 },
-    { q: "Page 9/10: '사건의 전말이 밝혀지자 대중의 비난 여론이 (        ) 거세졌다.'", opts: ["걷잡을 수 없이 (uncontrollably / rapidly)", "간신히 (barely)", "모처럼 (after a long time)"], ans: 0 },
-    { q: "Page 10/10: '장학금 수혜 자격을 유지하려면 매 학기 일정 수준 이상의 학업 성취도를 입증해야 (        ).'", opts: ["마땅하다 (it is only right / obligatory)", "법이다 (tend to)", "셈이다 (amounts to)"], ans: 0 }
-  ];
-  let krI = 0, krS = 0, krL = false;
-
-  function phKrDraw() {
-    krL = false;
-    document.getElementById("phKrBadge").textContent = "Page " + (krI + 1) + " of 10 • Advanced TOPIK II";
-    document.getElementById("phKrScore").textContent = "Score: " + krS + " / 10";
-    document.getElementById("phKrHint").textContent = "";
-    document.getElementById("phKrQ").textContent = phKrItems[krI].q;
-    const box = document.getElementById("phKrOpts");
-    box.innerHTML = "";
-    phKrItems[krI].opts.forEach(function(o, idx) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.textContent = o;
-      b.style.cssText = "text-align:left; background:#140026; color:#ffffff; border:1px solid #7b2cbf; padding:11px 13px; border-radius:9px; font-size:14px; line-height:1.4; cursor:pointer;";
-      b.onclick = function() {
-        if (krL) return;
-        krL = true;
-        if (idx === phKrItems[krI].ans) {
-          krS++;
-          b.style.background = "#5a189a";
-          b.style.borderColor = "#e0aaff";
-          document.getElementById("phKrHint").textContent = "정답입니다! (Correct) — Next page...";
-        } else {
-          b.style.background = "#4a0e2e";
-          b.style.borderColor = "#ff758f";
-          document.getElementById("phKrHint").textContent = "오답입니다. (Incorrect) — Next page...";
-        }
-        document.getElementById("phKrScore").textContent = "Score: " + krS + " / 10";
-        setTimeout(function() {
-          krI++;
-          if (krI < phKrItems.length) { phKrDraw(); }
-          else {
-            document.getElementById("phKrBox").style.display = "none";
-            document.getElementById("phKrEnd").style.display = "block";
-            document.getElementById("phKrRes").textContent = "Final Advanced Score: " + krS + " out of 10";
-          }
-        }, 700);
-      };
-      box.appendChild(b);
-    });
-  }
-  function phKrRestart() {
-    krI = 0; krS = 0;
-    document.getElementById("phKrEnd").style.display = "none";
-    document.getElementById("phKrBox").style.display = "block";
-    phKrDraw();
-  }
-
+  phRenderKorean();
   phRenderTasks();
-  phKrDraw();
 </script>
+
 
 
 
