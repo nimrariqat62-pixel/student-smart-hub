@@ -404,284 +404,245 @@ body {
     <li><a href="#korean-mcqs">KOREAN MCQS</a></li>
     <li><a href="#hardware-lab">🛠️ HARDWARE LAB</a></li>
     <li><a href="#dream">MY DREAM</a></li>
-<li class="hub-3line-item"><a href="#menu" id="hubThreeLinesMenu" class="hub-3lines-plain" aria-label="Menu"><b class="hub-3line-bar"></b><b class="hub-3line-bar"></b><b class="hub-3line-bar"></b></a></li>
-<style>.hub-3line-item{display:inline-flex;align-items:center;vertical-align:middle}.hub-3lines-plain{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 6px;background:transparent;border:none;text-decoration:none;cursor:pointer}.hub-3lines-plain:hover .hub-3line-bar{background-color:#9d4edd}.hub-3line-bar{display:block;width:18px;height:2px;background-color:#7b2cbf;border-radius:2px}</style>
-<div id="hubPurpleMenu" class="hub-purple-panel" role="dialog" aria-label="Smart Hub Menu">
-  <div class="hub-pm-top">
-    <b class="hub-pm-title">💜 PURPLE HUB MENU</b>
-    <button type="button" id="hubPmClose" class="hub-pm-close" aria-label="Close">✕</button>
+<section id="purpleHubSystem" style="background: #140026; border: 2px solid #7b2cbf; border-radius: 16px; margin: 16px auto; max-width: 720px; overflow: hidden; font-family: sans-serif; color: #ffffff; box-shadow: 0 10px 28px rgba(123, 44, 191, 0.35);">
+
+  <!-- TOP MENU: PURPLE HUB + CLEAN TEXT LINKS -->
+  <div style="background: linear-gradient(135deg, #240046 0%, #5a189a 100%); padding: 18px 16px; text-align: center; border-bottom: 2px solid #7b2cbf;">
+    <div style="font-size: 24px; font-weight: 800; color: #ffffff; margin-bottom: 14px;">
+      Purple Hub 💜
+    </div>
+    <nav style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;">
+      <a href="#korean" id="tabBtnKorean" onclick="showHubSection('korean'); return false;" style="color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 700; border-bottom: 2px solid #c77dff; padding-bottom: 3px;">Korean MCQs</a>
+      <a href="#tracker" id="tabBtnTracker" onclick="showHubSection('tracker'); return false;" style="color: #e0aaff; text-decoration: none; font-size: 14px; font-weight: 600; padding-bottom: 3px;">Study Tracker</a>
+      <a href="#achievements" id="tabBtnAchievements" onclick="showHubSection('achievements'); return false;" style="color: #e0aaff; text-decoration: none; font-size: 14px; font-weight: 600; padding-bottom: 3px;">Achievements</a>
+      <a href="#dream" style="color: #e0aaff; text-decoration: none; font-size: 14px; font-weight: 600; padding-bottom: 3px;">My Dream</a>
+    </nav>
   </div>
 
-  <div class="hub-pm-card">
-    <div class="hub-pm-head">Destination Steps (Day by Day) — <b id="pmDestPct">0%</b></div>
-    <ul id="pmDestList" class="hub-pm-list"></ul>
-    <div class="hub-pm-add">
-      <input type="text" id="pmDestInp" class="hub-pm-inp" placeholder="Day step add karein...">
-      <button type="button" id="pmDestBtn" class="hub-pm-btn">+</button>
+  <!-- 1. KOREAN MCQS (10 PAGES AUTO-NEXT) -->
+  <div id="hubSecKorean" style="padding: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <div id="krPageBadge" style="background: #5a189a; color: #f3e8ff; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">
+        Page 1 of 10 • Advance Korean
+      </div>
+      <div id="krScoreBadge" style="color: #e0aaff; font-size: 13px; font-weight: 700;">
+        Score: 0 / 10
+      </div>
+    </div>
+
+    <div id="krQuizBox" style="background: rgba(123, 44, 191, 0.18); border: 1px solid #9d4edd; border-radius: 12px; padding: 16px;">
+      <h3 id="krQuestionText" style="margin: 0 0 14px; font-size: 17px; color: #ffffff; line-height: 1.4;"></h3>
+      <div id="krOptionsList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      <p id="krFeedbackText" style="margin: 12px 0 0; font-size: 13px; color: #e0aaff; min-height: 18px;"></p>
+    </div>
+
+    <div id="krResultBox" style="display: none; text-align: center; background: rgba(123, 44, 191, 0.22); border: 1px solid #9d4edd; border-radius: 12px; padding: 22px;">
+      <h3 style="margin: 0 0 8px; font-size: 20px; color: #ffffff;">All 10 Pages Completed! 🎉</h3>
+      <p id="krFinalScore" style="margin: 0 0 16px; color: #e0aaff; font-size: 15px;"></p>
+      <button type="button" onclick="restartKoreanQuiz()" style="background: #7b2cbf; color: #ffffff; border: 1px solid #e0aaff; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer;">
+        Restart 10 Pages
+      </button>
     </div>
   </div>
 
-  <div class="hub-pm-card">
-    <div class="hub-pm-head">Study Tracker — <b id="pmStudyPct">0%</b></div>
-    <ul id="pmStudyList" class="hub-pm-list"></ul>
-    <div class="hub-pm-add">
-      <input type="text" id="pmStudyInp" class="hub-pm-inp" placeholder="Study topic add karein...">
-      <button type="button" id="pmStudyBtn" class="hub-pm-btn">+</button>
+  <!-- 2. DAILY STUDY TRACKER WITH RESET -->
+  <div id="hubSecTracker" style="display: none; padding: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+      <h3 style="margin: 0; font-size: 18px; color: #ffffff;">Daily Study Tracker</h3>
+      <div id="trProgressText" style="background: #5a189a; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; color: #f3e8ff;">
+        0% Done
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+      <input type="text" id="trTaskInput" placeholder="Aaj ka study task likhein..." style="flex: 1; padding: 10px 12px; border-radius: 8px; border: 1px solid #9d4edd; background: #240046; color: #ffffff; font-size: 14px; outline: none;">
+      <button type="button" onclick="addTrackerTask()" style="background: #7b2cbf; color: #ffffff; border: none; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer;">
+        Add
+      </button>
+    </div>
+
+    <div id="trTaskList" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;"></div>
+
+    <button type="button" onclick="resetDailyTracker()" style="background: #3c096c; color: #f3e8ff; border: 1px solid #c77dff; padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;">
+      Reset Daily Tracker
+    </button>
+  </div>
+
+  <!-- 3. ACHIEVEMENTS (GOOGLE AI CERTIFICATE) -->
+  <div id="hubSecAchievements" style="display: none; padding: 20px;">
+    <div style="background: linear-gradient(135deg, #3c096c 0%, #7b2cbf 100%); border: 2px solid #9d4edd; border-radius: 14px; overflow: hidden; color: #ffffff; box-shadow: 0 8px 20px rgba(123, 44, 191, 0.35);">
+      <div style="background: #5a189a; border-bottom: 1px solid rgba(255, 255, 255, 0.25); padding: 9px 16px; font-size: 12px; font-weight: 800; letter-spacing: 0.5px; color: #f3e8ff;">
+        MY ACHIEVEMENT • COURSERA
+      </div>
+      <div style="padding: 18px 20px 20px;">
+        <h3 style="margin: 0 0 8px; color: #ffffff; font-size: 18px; line-height: 1.35;">
+          AI Fundamentals Certificate from Google
+        </h3>
+        <p style="margin: 0 0 16px; color: #e0aaff; font-size: 14px; line-height: 1.45;">
+          Official Achievement • Credential ID: 99FB2ONLORCI
+        </p>
+        <a href="Coursera%2099FB2ONLORCI.pdf" target="_blank" style="display: inline-block; background: #ffffff; color: #5a189a; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 700;">
+          View Certificate (PDF)
+        </a>
+      </div>
     </div>
   </div>
 
-  <div class="hub-pm-card">
-    <div class="hub-pm-head">Tasks (Mon–Sat) &amp; Sunday Practical — <b id="pmTaskPct">0%</b></div>
-    <ul id="pmDayList" class="hub-pm-list"></ul>
-    <div class="hub-pm-sun">
-      <label class="hub-pm-item">
-        <input type="checkbox" id="pmSunChk">
-        <b>Sunday Practical Work Session Attendance</b>
-      </label>
-      <div id="pmSunStatus" class="hub-pm-sun-status">Status: Absent / Not Marked</div>
-    </div>
-  </div>
-
-  <div class="hub-pm-actions">
-    <button type="button" id="pmResetBtn" class="hub-pm-sec-btn">Reset Week</button>
-    <a href="#" id="pmTopLink" class="hub-pm-link">⬆️ Top</a>
-  </div>
-</div>
-
-<style>
-.hub-3line-item{position:relative}
-.hub-purple-panel{display:none;position:fixed;top:56px;right:10px;width:296px;max-width:92vw;max-height:78vh;overflow-y:auto;padding:10px;background:linear-gradient(180deg,#240046 0%,#150329 100%);border:2px solid #9d4edd;border-radius:12px;z-index:99999;box-shadow:0 14px 32px rgba(123,44,191,.45);color:#f3d5ff}
-.hub-purple-panel.is-open{display:block}
-.hub-pm-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid rgba(224,170,255,.25)}
-.hub-pm-title{font-size:12px;letter-spacing:.7px;color:#f3d5ff}
-.hub-pm-close{background:#7b2cbf;color:#fff;border:1px solid #e0aaff;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:bold;cursor:pointer}
-.hub-pm-close:hover{background:#9d4edd}
-.hub-pm-card{background:rgba(123,44,191,.22);border:1px solid rgba(224,170,255,.32);border-radius:9px;padding:8px;margin-bottom:8px}
-.hub-pm-head{font-size:12px;font-weight:bold;color:#e0aaff;margin-bottom:6px}
-.hub-pm-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
-.hub-pm-item{display:flex;align-items:center;gap:6px;font-size:12px;color:#f3d5ff;line-height:1.3}
-.hub-pm-item input[type="checkbox"]{accent-color:#9d4edd;cursor:pointer;flex-shrink:0}
-.hub-pm-done{text-decoration:line-through;opacity:.65}
-.hub-pm-del{margin-left:auto;background:transparent;border:none;color:#e0aaff;font-size:13px;font-weight:bold;cursor:pointer;padding:0 3px}
-.hub-pm-del:hover{color:#fff}
-.hub-pm-add{display:flex;gap:5px;margin-top:7px}
-.hub-pm-inp{flex:1;min-width:0;padding:5px 7px;font-size:11px;color:#fff;background:#100221;border:1px solid #9d4edd;border-radius:6px;outline:none}
-.hub-pm-inp:focus{border-color:#e0aaff}
-.hub-pm-btn{padding:5px 10px;font-size:12px;font-weight:bold;color:#fff;background:#7b2cbf;border:1px solid #e0aaff;border-radius:6px;cursor:pointer}
-.hub-pm-btn:hover{background:#9d4edd}
-.hub-pm-sun{margin-top:7px;padding-top:7px;border-top:1px solid rgba(224,170,255,.22)}
-.hub-pm-sun-status{font-size:11px;color:#e0aaff;margin-top:3px;padding-left:20px}
-.hub-pm-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:2px}
-.hub-pm-sec-btn{background:#3c096c;color:#f3d5ff;border:1px solid #c77dff;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:bold;cursor:pointer}
-.hub-pm-sec-btn:hover{background:#7b2cbf;color:#fff}
-.hub-pm-link{color:#e0aaff;font-size:11px;font-weight:bold;text-decoration:none;padding:4px 6px}
-.hub-pm-link:hover{color:#fff}
-</style>
+</section>
 
 <script>
-(function(){
-  const KEY="ssh_purple_hub_v1";
-  const baseState={
-    dest:[
-      {id:"d1",text:"Day 1: BSCS & C++ foundation",done:false},
-      {id:"d2",text:"Day 2: DSA dry run & practice",done:false},
-      {id:"d3",text:"Day 3: Korean & scholarship step",done:false}
-    ],
-    study:[
-      {id:"s1",text:"Core concept & notes review",done:false},
-      {id:"s2",text:"Coding / MCQs daily session",done:false}
-    ],
-    days:[
-      {id:"mon",text:"Monday Task",done:false},
-      {id:"tue",text:"Tuesday Task",done:false},
-      {id:"wed",text:"Wednesday Task",done:false},
-      {id:"thu",text:"Thursday Task",done:false},
-      {id:"fri",text:"Friday Task",done:false},
-      {id:"sat",text:"Saturday Task",done:false}
-    ],
-    sundayPresent:false
-  };
-
-  function cloneBase(){
-    return JSON.parse(JSON.stringify(baseState));
-  }
-
-  let st;
-  try{
-    const saved=JSON.parse(localStorage.getItem(KEY));
-    st=saved&&typeof saved==="object"?{
-      dest:Array.isArray(saved.dest)?saved.dest:baseState.dest.slice(),
-      study:Array.isArray(saved.study)?saved.study:baseState.study.slice(),
-      days:Array.isArray(saved.days)&&saved.days.length?saved.days:baseState.days.slice(),
-      sundayPresent:Boolean(saved.sundayPresent)
-    }:cloneBase();
-  }catch(_){
-    st=cloneBase();
-  }
-
-  function save(){
-    try{localStorage.setItem(KEY,JSON.stringify(st));}catch(_){}
-  }
-
-  function calc(arr){
-    if(!arr||!arr.length)return "0%";
-    return Math.round((arr.filter(x=>x.done).length/arr.length)*100)+"%";
-  }
-
-  const destUl=document.getElementById("pmDestList");
-  const studyUl=document.getElementById("pmStudyList");
-  const dayUl=document.getElementById("pmDayList");
-  const destPct=document.getElementById("pmDestPct");
-  const studyPct=document.getElementById("pmStudyPct");
-  const taskPct=document.getElementById("pmTaskPct");
-  const sunChk=document.getElementById("pmSunChk");
-  const sunStatus=document.getElementById("pmSunStatus");
-
-  function drawList(ul,arr,canDelete){
-    if(!ul)return;
-    ul.innerHTML="";
-    arr.forEach(item=>{
-      const li=document.createElement("li");
-      li.className="hub-pm-item";
-
-      const cb=document.createElement("input");
-      cb.type="checkbox";
-      cb.checked=Boolean(item.done);
-      cb.addEventListener("change",function(){
-        item.done=cb.checked;
-        save();
-        drawAll();
-      });
-
-      const txt=document.createElement("b");
-      txt.style.fontWeight="normal";
-      txt.textContent=item.text;
-      if(item.done)txt.className="hub-pm-done";
-
-      li.appendChild(cb);
-      li.appendChild(txt);
-
-      if(canDelete){
-        const del=document.createElement("button");
-        del.type="button";
-        del.className="hub-pm-del";
-        del.textContent="×";
-        del.title="Delete";
-        del.addEventListener("click",function(){
-          const idx=arr.findIndex(x=>x.id===item.id);
-          if(idx>-1){arr.splice(idx,1);save();drawAll();}
-        });
-        li.appendChild(del);
-      }
-      ul.appendChild(li);
+  function showHubSection(tab) {
+    const secs = {
+      korean: document.getElementById("hubSecKorean"),
+      tracker: document.getElementById("hubSecTracker"),
+      achievements: document.getElementById("hubSecAchievements")
+    };
+    const btns = {
+      korean: document.getElementById("tabBtnKorean"),
+      tracker: document.getElementById("tabBtnTracker"),
+      achievements: document.getElementById("tabBtnAchievements")
+    };
+    Object.keys(secs).forEach(function(k) {
+      secs[k].style.display = (k === tab) ? "block" : "none";
+      btns[k].style.color = (k === tab) ? "#ffffff" : "#e0aaff";
+      btns[k].style.borderBottom = (k === tab) ? "2px solid #c77dff" : "none";
     });
   }
 
-  function drawAll(){
-    drawList(destUl,st.dest,true);
-    drawList(studyUl,st.study,true);
-    drawList(dayUl,st.days,false);
-    if(destPct)destPct.textContent=calc(st.dest);
-    if(studyPct)studyPct.textContent=calc(st.study);
-    if(taskPct)taskPct.textContent=calc(st.days);
-    if(sunChk)sunChk.checked=Boolean(st.sundayPresent);
-    if(sunStatus){
-      sunStatus.textContent=st.sundayPresent
-        ?"Status: Present (Practical Session Attended)"
-        :"Status: Absent / Pending";
-    }
-  }
+  // 10-PAGE ADVANCE KOREAN MCQS (AUTO-NEXT ON ANSWER)
+  const krPages = [
+    { q: "Page 1: '회의가 끝나자마자 바로 연락드리겠습니다.' का सही अर्थ क्या है?", opts: ["मीटिंग खत्म होते ही तुरंत संपर्क करूंगा", "मीटिंग शुरू होने से पहले आऊंगा", "कल मीटिंग रद्द हो जाएगी"], ans: 0 },
+    { q: "Page 2: '기후 변화로 인해 농작물 피해가 늘고 있다.' में '-(으)로 인해' का अर्थ है:", opts: ["के बावजूद", "के कारण / की वजह से", "के बजाय"], ans: 1 },
+    { q: "Page 3: '아무리 바쁘더라도 건강을 챙겨야 합니다.' में '-더라도' दर्शाता है:", opts: ["भले ही / चाहे कितना भी", "क्योंकि", "जब तक"], ans: 0 },
+    { q: "Page 4: '눈코 뜰 새 없이 바쁘다' मुहावरे का सही मतलब चुनें:", opts: ["बहुत नींद आना", "सांस लेने की भी फुर्सत न होना (अत्यधिक व्यस्त)", "आंखों में दर्द होना"], ans: 1 },
+    { q: "Page 5: '이 문제는 혼자 해결하기에는 역부족이다.' में '역부족' का अर्थ है:", opts: ["क्षमता से बाहर / अपर्याप्त शक्ति", "बहुत आसान काम", "तुरंत समाधान"], ans: 0 },
+    { q: "Page 6: '경제 성장이 둔화됨에 따라 실업률이 상승했다.' में '둔화되다' का अर्थ है:", opts: ["तेज़ी से बढ़ना", "धीमा पड़ना / मंद होना", "स्थिर रहना"], ans: 1 },
+    { q: "Page 7: '그의 주장은 객관적인 근거가 부족하다.' में '객관적' का अर्थ क्या है?", opts: ["व्यक्तिगत (Subjective)", "वस्तुनिष्ठ / निष्पक्ष (Objective)", "काल्पनिक"], ans: 1 },
+    { q: "Page 8: '사태가 악화되기 전에 조치를 취해야 한다.' में '조치를 취하다' का अर्थ है:", opts: ["कदम उठाना / कार्रवाई करना", "इंतज़ार करना", "माफ़ी मांगना"], ans: 0 },
+    { q: "Page 9: '꾸준히 노력한 끝에 마침내 목표를 달성했다.' में '-ㄴ 끝에' का अर्थ है:", opts: ["के शुरू में", "के अंत में / के परिणामस्वरूप", "के बिना"], ans: 1 },
+    { q: "Page 10: '장학금을 받기 위해 한국어 능력을 꾸준히 향상시키고 있다.' का अर्थ है:", opts: ["छात्रवृत्ति पाने के लिए कोरियन क्षमता लगातार बढ़ा रहा/रही हूं", "छात्रवृत्ति का फॉर्म रद्द कर दिया है", "अगले साल कोरिया नहीं जाना है"], ans: 0 }
+  ];
 
-  const dInp=document.getElementById("pmDestInp");
-  const dBtn=document.getElementById("pmDestBtn");
-  if(dBtn&&dInp){
-    dBtn.addEventListener("click",function(){
-      const val=dInp.value.trim();
-      if(!val)return;
-      st.dest.push({id:"d_"+Date.now(),text:val,done:false});
-      dInp.value="";
-      save();
-      drawAll();
+  let krIdx = 0;
+  let krScore = 0;
+  let krLocked = false;
+
+  function renderKrPage() {
+    krLocked = false;
+    document.getElementById("krPageBadge").textContent = "Page " + (krIdx + 1) + " of 10 • Advance Korean";
+    document.getElementById("krScoreBadge").textContent = "Score: " + krScore + " / 10";
+    document.getElementById("krFeedbackText").textContent = "";
+    document.getElementById("krQuestionText").textContent = krPages[krIdx].q;
+
+    const list = document.getElementById("krOptionsList");
+    list.innerHTML = "";
+    krPages[krIdx].opts.forEach(function(opt, i) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = opt;
+      btn.style.cssText = "text-align:left; background:#240046; color:#ffffff; border:1px solid #7b2cbf; padding:12px 14px; border-radius:10px; font-size:14px; cursor:pointer;";
+      btn.onclick = function() {
+        if (krLocked) return;
+        krLocked = true;
+        if (i === krPages[krIdx].ans) {
+          krScore++;
+          btn.style.background = "#5a189a";
+          btn.style.borderColor = "#e0aaff";
+          document.getElementById("krFeedbackText").textContent = "Sahi jawab! Agla page khul raha hai...";
+        } else {
+          btn.style.background = "#4a0e2e";
+          btn.style.borderColor = "#ff758f";
+          document.getElementById("krFeedbackText").textContent = "Galat jawab. Agla page khul raha hai...";
+        }
+        document.getElementById("krScoreBadge").textContent = "Score: " + krScore + " / 10";
+        setTimeout(function() {
+          krIdx++;
+          if (krIdx < krPages.length) {
+            renderKrPage();
+          } else {
+            document.getElementById("krQuizBox").style.display = "none";
+            document.getElementById("krResultBox").style.display = "block";
+            document.getElementById("krFinalScore").textContent = "Final Score: " + krScore + " out of 10";
+          }
+        }, 700);
+      };
+      list.appendChild(btn);
     });
   }
 
-  const sInp=document.getElementById("pmStudyInp");
-  const sBtn=document.getElementById("pmStudyBtn");
-  if(sBtn&&sInp){
-    sBtn.addEventListener("click",function(){
-      const val=sInp.value.trim();
-      if(!val)return;
-      st.study.push({id:"s_"+Date.now(),text:val,done:false});
-      sInp.value="";
-      save();
-      drawAll();
-    });
+  function restartKoreanQuiz() {
+    krIdx = 0;
+    krScore = 0;
+    document.getElementById("krResultBox").style.display = "none";
+    document.getElementById("krQuizBox").style.display = "block";
+    renderKrPage();
   }
 
-  if(sunChk){
-    sunChk.addEventListener("change",function(){
-      st.sundayPresent=sunChk.checked;
-      save();
-      drawAll();
-    });
+  // DAILY STUDY TRACKER + RESET
+  const TR_KEY = "purple_hub_daily_tracker_v1";
+  const defaultTasks = [
+    { text: "Korean Advance MCQs (10 Pages)", done: false },
+    { text: "C++ / DSA Practice Session", done: false },
+    { text: "Daily Revision & Notes", done: false }
+  ];
+
+  let trTasks = JSON.parse(localStorage.getItem(TR_KEY) || "null") || JSON.parse(JSON.stringify(defaultTasks));
+
+  function saveTracker() {
+    localStorage.setItem(TR_KEY, JSON.stringify(trTasks));
   }
 
-  const resetBtn=document.getElementById("pmResetBtn");
-  if(resetBtn){
-    resetBtn.addEventListener("click",function(){
-      st.dest.forEach(x=>x.done=false);
-      st.study.forEach(x=>x.done=false);
-      st.days.forEach(x=>x.done=false);
-      st.sundayPresent=false;
-      save();
-      drawAll();
+  function renderTracker() {
+    const list = document.getElementById("trTaskList");
+    list.innerHTML = "";
+    let doneCount = 0;
+    trTasks.forEach(function(item, index) {
+      if (item.done) doneCount++;
+      const row = document.createElement("label");
+      row.style.cssText = "display:flex; align-items:center; gap:10px; background:#240046; border:1px solid #7b2cbf; padding:10px 12px; border-radius:10px; cursor:pointer; font-size:14px;";
+      const chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.checked = item.done;
+      chk.style.accentColor = "#9d4edd";
+      chk.onchange = function() {
+        trTasks[index].done = chk.checked;
+        saveTracker();
+        renderTracker();
+      };
+      const txt = document.createElement("div");
+      txt.textContent = item.text;
+      txt.style.textDecoration = item.done ? "line-through" : "none";
+      txt.style.opacity = item.done ? "0.65" : "1";
+      row.appendChild(chk);
+      row.appendChild(txt);
+      list.appendChild(row);
     });
+    const pct = trTasks.length ? Math.round((doneCount / trTasks.length) * 100) : 0;
+    document.getElementById("trProgressText").textContent = pct + "% Done";
   }
 
-  const topLink=document.getElementById("pmTopLink");
-  if(topLink){
-    topLink.addEventListener("click",function(e){
-      e.preventDefault();
-      window.scrollTo({top:0,behavior:"smooth"});
-    });
+  function addTrackerTask() {
+    const inp = document.getElementById("trTaskInput");
+    const val = inp.value.trim();
+    if (!val) return;
+    trTasks.push({ text: val, done: false });
+    inp.value = "";
+    saveTracker();
+    renderTracker();
   }
 
-  const trig=document.getElementById("hubThreeLinesMenu");
-  const panel=document.getElementById("hubPurpleMenu");
-  const closeBtn=document.getElementById("hubPmClose");
+  function resetDailyTracker() {
+    trTasks = JSON.parse(JSON.stringify(defaultTasks));
+    saveTracker();
+    renderTracker();
+  }
 
-  if(trig&&panel){
-    trig.addEventListener("click",function(e){
-      e.preventDefault();
-      e.stopPropagation();
-      const open=panel.classList.toggle("is-open");
-      trig.setAttribute("aria-expanded",open?"true":"false");
-    });
-  }
-  if(closeBtn&&panel){
-    closeBtn.addEventListener("click",function(e){
-      e.stopPropagation();
-      panel.classList.remove("is-open");
-      if(trig)trig.setAttribute("aria-expanded","false");
-    });
-  }
-  if(panel){
-    panel.addEventListener("click",function(e){
-      e.stopPropagation();
-    });
-  }
-  document.addEventListener("click",function(){
-    if(panel)panel.classList.remove("is-open");
-    if(trig)trig.setAttribute("aria-expanded","false");
-  });
-
-  drawAll();
-})();
+  renderKrPage();
+  renderTracker();
 </script>
 
-
-  </ul>
-</nav>
+ 
+  
 
   
 
