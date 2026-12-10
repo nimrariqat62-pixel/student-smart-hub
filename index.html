@@ -406,6 +406,584 @@ body {
               <li><a href="#dream">MY DREAM</a></li>
     </ul>
   </nav>
+<!-- 1. Place ONLY this button inside your existing navbar -->
+<button type="button" class="smh-hamburger" onclick="smhToggleMenu()" aria-label="Open Menu">
+  <div></div>
+  <div></div>
+  <div></div>
+</button>
+
+<!-- 2. Paste this SINGLE complete block once right before </body> -->
+<style>
+  .smh-hamburger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 38px;
+    padding: 8px;
+    background: #5b21b6;
+    border: 1px solid #c084fc;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .smh-hamburger div {
+    height: 2.5px;
+    width: 100%;
+    background: #faf5ff;
+    border-radius: 2px;
+  }
+  .smh-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 5, 32, 0.72);
+    z-index: 9998;
+  }
+  .smh-backdrop.open {
+    display: block;
+  }
+  .smh-drawer {
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    right: -310px;
+    width: 290px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1e0b3b 0%, #3b0764 100%);
+    border-left: 2px solid #a855f7;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+    transition: right 0.25s ease;
+    overflow-y: auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  .smh-drawer.open {
+    right: 0;
+  }
+  .smh-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #f3e8ff;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #7e22ce;
+  }
+  .smh-close {
+    background: #6b21a8;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 11px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .smh-menu-btn {
+    background: rgba(255, 255, 255, 0.06);
+    color: #f5f3ff;
+    border: 1px solid #9333ea;
+    border-radius: 8px;
+    padding: 11px 14px;
+    text-align: left;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .smh-menu-btn:hover {
+    background: #7e22ce;
+  }
+  .smh-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 4, 26, 0.85);
+    z-index: 10000;
+    overflow-y: auto;
+    padding: 24px 16px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  .smh-modal.open {
+    display: block;
+  }
+  .smh-card {
+    box-sizing: border-box;
+    max-width: 920px;
+    margin: 0 auto;
+    background: #240f47;
+    color: #f5f3ff;
+    border: 2px solid #a855f7;
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .smh-view {
+    display: none;
+  }
+  .smh-view.active {
+    display: block;
+  }
+  .smh-outline-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 14px 0;
+    border-radius: 10px;
+    border: 1px solid #c084fc;
+  }
+  .smh-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    background: #170830;
+  }
+  .smh-table th,
+  .smh-table td {
+    border: 1px solid #6b21a8;
+    padding: 10px;
+    text-align: left;
+  }
+  .smh-table th {
+    background: #581c87;
+  }
+  .smh-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+  }
+  .smh-row input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 180px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #a855f7;
+    background: #140729;
+    color: #ffffff;
+  }
+  .smh-btn,
+  .smh-pill,
+  .smh-opt {
+    background: #7e22ce;
+    color: #ffffff;
+    border: 1px solid #d8b4fe;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .smh-btn:hover,
+  .smh-pill.active,
+  .smh-opt:hover {
+    background: #a855f7;
+  }
+  .smh-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .smh-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-top: 8px;
+    background: #170830;
+  }
+  .smh-opt.wrong {
+    background: #4c0519;
+    border-color: #fb7185;
+    color: #ffe4e6;
+  }
+  .smh-opt.correct {
+    background: #3b0764;
+    border-color: #c084fc;
+    color: #faf5ff;
+  }
+  .smh-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .smh-list li {
+    background: #170830;
+    border: 1px solid #6b21a8;
+    padding: 10px 12px;
+    border-radius: 8px;
+  }
+  .smh-big {
+    font-size: 2.6rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 16px 0;
+    color: #e9d5ff;
+  }
+</style>
+
+<div class="smh-backdrop" id="smhBackdrop" onclick="smhToggleMenu()"></div>
+
+<aside class="smh-drawer" id="smhDrawer">
+  <div class="smh-head">
+    <h2>Semester 1 Hub</h2>
+    <button type="button" class="smh-close" onclick="smhToggleMenu()">✕</button>
+  </div>
+  <button type="button" class="smh-menu-btn" onclick="smhOpenFeature('smh-outline')">Semester 1 Outline</button>
+  <button type="button" class="smh-menu-btn" onclick="smhOpenFeature('smh-korean')">Korean TOPIK MCQs (10 Pages)</button>
+  <button type="button" class="smh-menu-btn" onclick="smhOpenFeature('smh-achievements')">Achievements</button>
+  <button type="button" class="smh-menu-btn" onclick="smhOpenFeature('smh-tracker')">Study Tracker</button>
+  <button type="button" class="smh-menu-btn" onclick="smhOpenFeature('smh-planner')">Daily Planner</button>
+  <button type="button" class="smh-menu-btn" onclick="smhOpenFeature('smh-timer')">Focus Timer</button>
+  <button type="button" class="smh-menu-btn" onclick="smhOpenFeature('smh-assignments')">Assignments</button>
+  <button type="button" class="smh-menu-btn" onclick="smhOpenFeature('smh-countdown')">Exam Countdown</button>
+</aside>
+
+<div class="smh-modal" id="smhModal">
+  <div class="smh-card">
+    <div class="smh-head">
+      <h2 id="smhModalTitle">Semester 1 Feature</h2>
+      <button type="button" class="smh-close" onclick="smhCloseFeature()">✕</button>
+    </div>
+
+    <!-- Semester 1 Outline -->
+    <div id="smh-outline" class="smh-view">
+      <img src="semester1_outline.jpg" alt="Semester 1 Outline" class="smh-outline-img" />
+      <table class="smh-table">
+        <thead>
+          <tr><th>Sr.</th><th>Code</th><th>Course Title</th><th>Domain</th><th>Cr. Hrs. (T, L)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>GE-160</td><td>Applications of Information &amp; Communication Technologies</td><td>General Education</td><td>3 (2,1)</td></tr>
+          <tr><td>2</td><td>CSC-110</td><td>Programming Fundamentals</td><td>CS Core</td><td>3 (3,0)</td></tr>
+          <tr><td>3</td><td>CSC-110-L</td><td>Programming Fundamentals Lab</td><td>CS Core</td><td>1 (0,1)</td></tr>
+          <tr><td>4</td><td>GE-161</td><td>Discrete Structures</td><td>General Education</td><td>3 (3,0)</td></tr>
+          <tr><td>5</td><td>GE-162</td><td>Functional English</td><td>General Education</td><td>3 (3,0)</td></tr>
+          <tr><td>6</td><td>GE-163</td><td>Introduction to Economics</td><td>General Education</td><td>2 (2,0)</td></tr>
+          <tr><td>7</td><td>GE-166</td><td>Pakistan Studies</td><td>General Education</td><td>2 (2,0)</td></tr>
+          <tr><td>8</td><td>GE-167</td><td>Fehm-e-Quran – I</td><td>General Education</td><td>1 (0,1)</td></tr>
+          <tr><td>9</td><td>MD-001</td><td>Math Deficiency – I</td><td>Math Deficiency</td><td>3* (3,0)*</td></tr>
+          <tr><td colspan="4"><strong>Total Credit Hours (Semester – I)</strong></td><td><strong>18 (15,3)</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Korean TOPIK MCQs (10 Pages) -->
+    <div id="smh-korean" class="smh-view">
+      <div id="smhKPills" class="smh-pills"></div>
+      <div id="smhKBox"></div>
+    </div>
+
+    <!-- Achievements -->
+    <div id="smh-achievements" class="smh-view">
+      <div class="smh-row">
+        <input type="text" id="smhAchIn" placeholder="Add achievement..." />
+        <button type="button" class="smh-btn" onclick="smhAdd('smhAchIn','smhAchUl')">Add</button>
+      </div>
+      <ul id="smhAchUl" class="smh-list"></ul>
+    </div>
+
+    <!-- Study Tracker -->
+    <div id="smh-tracker" class="smh-view">
+      <div class="smh-row">
+        <input type="text" id="smhStudyIn" placeholder="Course &amp; topic studied..." />
+        <button type="button" class="smh-btn" onclick="smhAdd('smhStudyIn','smhStudyUl')">Log</button>
+      </div>
+      <ul id="smhStudyUl" class="smh-list"></ul>
+    </div>
+
+    <!-- Daily Planner -->
+    <div id="smh-planner" class="smh-view">
+      <div class="smh-row">
+        <input type="text" id="smhPlanIn" placeholder="Today's study task..." />
+        <button type="button" class="smh-btn" onclick="smhAdd('smhPlanIn','smhPlanUl')">Add</button>
+      </div>
+      <ul id="smhPlanUl" class="smh-list"></ul>
+    </div>
+
+    <!-- Focus Timer -->
+    <div id="smh-timer" class="smh-view">
+      <div id="smhTimeTxt" class="smh-big">25:00</div>
+      <div class="smh-row">
+        <button type="button" class="smh-btn" onclick="smhStart()">Start</button>
+        <button type="button" class="smh-btn" onclick="smhPause()">Pause</button>
+        <button type="button" class="smh-btn" onclick="smhReset()">Reset</button>
+      </div>
+    </div>
+
+    <!-- Assignments -->
+    <div id="smh-assignments" class="smh-view">
+      <div class="smh-row">
+        <input type="text" id="smhAssignIn" placeholder="Assignment &amp; deadline..." />
+        <button type="button" class="smh-btn" onclick="smhAdd('smhAssignIn','smhAssignUl')">Add</button>
+      </div>
+      <ul id="smhAssignUl" class="smh-list"></ul>
+    </div>
+
+    <!-- Exam Countdown -->
+    <div id="smh-countdown" class="smh-view">
+      <div class="smh-row">
+        <input type="date" id="smhExamIn" />
+        <button type="button" class="smh-btn" onclick="smhCountdown()">Set Date</button>
+      </div>
+      <div id="smhExamOut" class="smh-big">-- Days</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function smhToggleMenu() {
+    document.getElementById("smhDrawer").classList.toggle("open");
+    document.getElementById("smhBackdrop").classList.toggle("open");
+  }
+
+  function smhOpenFeature(id) {
+    var titles = {
+      "smh-outline": "Semester 1 Outline",
+      "smh-korean": "Korean TOPIK MCQs (10 Pages)",
+      "smh-achievements": "Achievements",
+      "smh-tracker": "Study Tracker",
+      "smh-planner": "Daily Planner",
+      "smh-timer": "Focus Timer",
+      "smh-assignments": "Assignments",
+      "smh-countdown": "Exam Countdown"
+    };
+    document.querySelectorAll(".smh-view").forEach(function (v) { v.classList.remove("active"); });
+    document.getElementById(id).classList.add("active");
+    document.getElementById("smhModalTitle").textContent = titles[id] || "Semester 1 Hub";
+    document.getElementById("smhModal").classList.add("open");
+    document.getElementById("smhDrawer").classList.remove("open");
+    document.getElementById("smhBackdrop").classList.remove("open");
+  }
+
+  function smhCloseFeature() {
+    document.getElementById("smhModal").classList.remove("open");
+  }
+
+  var smhKData = [
+    {
+      p: "Page 1",
+      q: "[TOPIK Grammar] 비가 많이 왔지만 (          ) 산행을 포기하지 않았습니다.",
+      opts: ["기 때문에", "에도 불구하고", "는 바람에"],
+      ans: 1,
+      note: "'-(으)ㄴ/는데도 불구하고' means 'despite / even though'."
+    },
+    {
+      p: "Page 2",
+      q: "[TOPIK Academic] 최근 조사 결과(          ) 한국어 학습자 수가 크게 늘었습니다.",
+      opts: ["에 비해서", "을/를 대신해", "에 따르면"],
+      ans: 2,
+      note: "'-에 따르면' means 'according to'."
+    },
+    {
+      p: "Page 3",
+      q: "[TOPIK Cause] 폭설(          ) 여러 항공편이 지연되었습니다.",
+      opts: ["로 인하여", "기 위해서", "는 동안에"],
+      ans: 0,
+      note: "'-(으)로 인하여' means 'due to / as a result of' (formal/serious)."
+    },
+    {
+      p: "Page 4",
+      q: "[TOPIK Hypothesis] 내일 비가 온(          ) 행사를 실내로 옮겨야 합니다.",
+      opts: ["곤 합니다", "다고 가정하면", "는 편입니다"],
+      ans: 1,
+      note: "'-는다고 가정하면' means 'assuming / supposing that'."
+    },
+    {
+      p: "Page 5",
+      q: "[TOPIK Contrast] 형은 조용한 (          ) 동생은 활발한 성격입니다.",
+      opts: ["따라서", "결국", "반면에"],
+      ans: 2,
+      note: "'반면에' means 'on the other hand / whereas'."
+    },
+    {
+      p: "Page 6",
+      q: "[TOPIK Extent] 그 소설은 밤을 새울 (          ) 재미있었습니다.",
+      opts: ["-(으)ㄹ 정도로", "-(으)ㄹ 뻔하다", "-기 마련이다"],
+      ans: 0,
+      note: "'-(으)ㄹ 정도로' means 'to the extent that'."
+    },
+    {
+      p: "Page 7",
+      q: "[TOPIK Honorifics] 할아버지께서는 올해 (          )가 여든이십니다.",
+      opts: ["이름", "연세", "나이들"],
+      ans: 1,
+      note: "'연세' is the honorific word for 'age'."
+    },
+    {
+      p: "Page 8",
+      q: "[TOPIK Honorifics] 다음 주 토요일에 어머니 (          ) 축하 모임이 있습니다.",
+      opts: ["식사", "잠자리", "생신"],
+      ans: 2,
+      note: "'생신' is the honorific word for 'birthday'."
+    },
+    {
+      p: "Page 9",
+      q: "[TOPIK Idioms] 민수는 성격이 밝고 (          ) 새 학교에서도 친구를 금방 사귀었습니다.",
+      opts: ["발이 넓어서", "귀가 얇아서", "입이 무거워서"],
+      ans: 0,
+      note: "'발이 넓다' means having a wide social circle / knowing many people."
+    },
+    {
+      p: "Page 10",
+      q: "[TOPIK Discourse] 건강을 지키려면 규칙적인 운동과 수면이 중요합니다. (          ) 스트레스 관리가 필요합니다.",
+      opts: ["어쩌면", "무엇보다도", "설상가상으로"],
+      ans: 1,
+      note: "'무엇보다도' means 'above all / most importantly'."
+    }
+  ];
+  var smhKIdx = 0;
+
+  function smhRenderKorean() {
+    var pills = document.getElementById("smhKPills");
+    var box = document.getElementById("smhKBox");
+    if (!pills || !box) return;
+
+    pills.innerHTML = "";
+    smhKData.forEach(function (item, idx) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "smh-pill" + (idx === smhKIdx ? " active" : "");
+      b.textContent = item.p;
+      b.onclick = function () { smhKIdx = idx; smhRenderKorean(); };
+      pills.appendChild(b);
+    });
+
+    var cur = smhKData[smhKIdx];
+    box.innerHTML = "";
+
+    var qp = document.createElement("p");
+    qp.textContent = cur.q;
+    box.appendChild(qp);
+
+    var res = document.createElement("p");
+    var noteBox = document.createElement("p");
+    var allButtons = [];
+
+    cur.opts.forEach(function (o, i) {
+      var ob = document.createElement("button");
+      ob.type = "button";
+      ob.className = "smh-opt";
+      ob.textContent = o;
+      allButtons.push(ob);
+      ob.onclick = function () {
+        allButtons.forEach(function (btn) { btn.classList.remove("wrong", "correct"); });
+        if (i === cur.ans) {
+          ob.classList.add("correct");
+          res.textContent = "Correct!";
+        } else {
+          ob.classList.add("wrong");
+          res.textContent = "Incorrect! That option is wrong. Try again.";
+        }
+        noteBox.textContent = cur.note;
+      };
+      box.appendChild(ob);
+    });
+
+    box.appendChild(res);
+    box.appendChild(noteBox);
+  }
+  smhRenderKorean();
+
+  var smhLists = {
+    smhAchUl: [],
+    smhStudyUl: [],
+    smhPlanUl: [],
+    smhAssignUl: []
+  };
+
+  function smhSaveLists() {
+    try {
+      localStorage.setItem("smhSavedLists", JSON.stringify(smhLists));
+    } catch (e) {}
+  }
+
+  function smhRenderList(ulId) {
+    var ul = document.getElementById(ulId);
+    if (!ul) return;
+    ul.innerHTML = "";
+
+    smhLists[ulId].forEach(function (text, idx) {
+      var li = document.createElement("li");
+      li.style.display = "flex";
+      li.style.justifyContent = "space-between";
+      li.style.alignItems = "center";
+      li.style.gap = "10px";
+
+      var label = document.createElement("div");
+      label.textContent = text;
+
+      var delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "smh-close";
+      delBtn.textContent = "✕";
+      delBtn.onclick = function () {
+        smhLists[ulId].splice(idx, 1);
+        smhSaveLists();
+        smhRenderList(ulId);
+      };
+
+      li.appendChild(label);
+      li.appendChild(delBtn);
+      ul.appendChild(li);
+    });
+  }
+
+  function smhLoadLists() {
+    try {
+      var saved = localStorage.getItem("smhSavedLists");
+      if (saved) {
+        var parsed = JSON.parse(saved);
+        Object.keys(smhLists).forEach(function (key) {
+          if (Array.isArray(parsed[key])) {
+            smhLists[key] = parsed[key];
+          }
+        });
+      }
+    } catch (e) {}
+
+    Object.keys(smhLists).forEach(function (ulId) {
+      smhRenderList(ulId);
+    });
+  }
+
+  function smhAdd(inId, ulId) {
+    var inp = document.getElementById(inId);
+    if (!inp || !inp.value.trim()) return;
+    if (!smhLists[ulId]) smhLists[ulId] = [];
+    smhLists[ulId].push(inp.value.trim());
+    inp.value = "";
+    smhSaveLists();
+    smhRenderList(ulId);
+  }
+
+  smhLoadLists();
+
+  var smhSec = 1500, smhInt = null;
+  function smhDraw() {
+    var m = String(Math.floor(smhSec / 60)).padStart(2, "0");
+    var s = String(smhSec % 60).padStart(2, "0");
+    document.getElementById("smhTimeTxt").textContent = m + ":" + s;
+  }
+  function smhStart() {
+    if (smhInt) return;
+    smhInt = setInterval(function () {
+      if (smhSec > 0) { smhSec--; smhDraw(); } else { smhPause(); }
+    }, 1000);
+  }
+  function smhPause() { clearInterval(smhInt); smhInt = null; }
+  function smhReset() { smhPause(); smhSec = 1500; smhDraw(); }
+
+  function smhCountdown() {
+    var v = document.getElementById("smhExamIn").value;
+    if (!v) return;
+    var days = Math.max(0, Math.ceil((new Date(v) - new Date()) / 86400000));
+    document.getElementById("smhExamOut").textContent = days + " Days";
+  }
+</script>
+
 
     <!-- HERO BANNER -->
     <header class="hero-banner">
