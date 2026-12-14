@@ -1,4 +1,4 @@
-<div align="center">
+
 
   <!-- Aesthetic Header Banner -->
   <img src="https://raw.githubusercontent.com/nimrariqat62-pixel/nimrariqat62-pixel.github.io/main/README_banner.jpg" alt="Student Smart Hub — Anime Coding Room with Korean Air Wall Vibe, Annyeong & Seoul Scholarship Goal" width="100%" style="border-radius: 12px; border: 2px solid #c084fc; box-shadow: 0 4px 15px rgba(126, 34, 206, 0.4);" />
