@@ -449,83 +449,64 @@ body {
     <a href="flowchart.html" style="display: inline-block; background-color: #1abc9c; color: #ffffff; padding: 10px 18px; margin-top: 12px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 15px;">
         📄 View First Assignment (Flowchart) &rarr;
     </a>
-<style>
-  .ict-toggle-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;margin-left:8px;padding:7px 13px;background:#7e22ce;color:#faf5ff;border:1px solid #d8b4fe;border-radius:7px;font-weight:600;font-size:.88rem;cursor:pointer;vertical-align:middle}
-  .ict-toggle-btn:hover{background:#9333ea}
-  .ict-notes-panel{display:none;margin-top:12px;padding:12px;background:linear-gradient(160deg,#2e1065 0%,#3b0764 100%);border:1px solid #c084fc;border-radius:10px}
-  .ict-notes-panel.open{display:block}
-  .ict-chips-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-  .ict-chip{display:inline-block;width:fit-content;padding:6px 12px;background:#6b21a8;color:#faf5ff;border:1px solid #e9d5ff;border-radius:999px;text-decoration:none;font-size:.85rem;font-weight:600}
-  .ict-chip:hover,.ict-chip.active-chip{background:#9333ea;border-color:#faf5ff}
-  .ict-pdf-frame{width:100%;height:290px;margin-top:8px;border:1px solid #c084fc;border-radius:8px;background:#240c4c;display:block}
-</style>
+<div class="content-block" style="background:linear-gradient(160deg,#240c4c 0%,#3b0764 100%);border:1px solid #a855f7;border-radius:10px;padding:18px;margin-top:18px;">
+  <div style="border-left:4px solid #c084fc;padding-left:12px;margin-bottom:10px;">
+    <strong style="font-size:1.15rem;color:#f5f3ff;letter-spacing:.4px;">2. ICT NOTES</strong>
+  </div>
+
+  <p style="color:#e9d5ff;margin:0 0 12px;line-height:1.5;">
+    TEACHER LECTURE NOTES INCLUDED: CHAPTER 1, CHAPTER 2, AND CHAPTER 6 (OPERATING SYSTEMS).
+  </p>
+
+  <button type="button" id="ictCardToggleBtn" onclick="toggleIctNotesCard()" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;background:#7e22ce;color:#faf5ff;border:1px solid #e9d5ff;border-radius:7px;font-weight:700;font-size:14px;cursor:pointer;">
+    SHOW ICT NOTES
+  </button>
+
+  <div id="ictNotesDrawerPanel" style="display:none;margin-top:14px;padding:14px;background:#1d083d;border:1px solid #c084fc;border-radius:10px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:14px;">
+      <div style="background:#2e1065;border:1px solid #a855f7;border-radius:8px;padding:12px;">
+        <div style="font-weight:700;color:#f3e8ff;margin-bottom:4px;">Chapter 1</div>
+        <div style="font-size:13px;color:#d8b4fe;margin-bottom:10px;">AICT-CH1.pdf</div>
+        <a href="AICT-CH1.pdf" target="_blank" rel="noopener" onclick="openIctPdf('AICT-CH1.pdf')" style="display:inline-block;padding:6px 12px;background:#6b21a8;color:#faf5ff;border:1px solid #e9d5ff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;">Open PDF</a>
+      </div>
+
+      <div style="background:#2e1065;border:1px solid #a855f7;border-radius:8px;padding:12px;">
+        <div style="font-weight:700;color:#f3e8ff;margin-bottom:4px;">Chapter 2</div>
+        <div style="font-size:13px;color:#d8b4fe;margin-bottom:10px;">AICT-CH2.pdf</div>
+        <a href="AICT-CH2.pdf" target="_blank" rel="noopener" onclick="openIctPdf('AICT-CH2.pdf')" style="display:inline-block;padding:6px 12px;background:#6b21a8;color:#faf5ff;border:1px solid #e9d5ff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;">Open PDF</a>
+      </div>
+
+      <div style="background:#2e1065;border:1px solid #a855f7;border-radius:8px;padding:12px;">
+        <div style="font-weight:700;color:#f3e8ff;margin-bottom:4px;">Chapter 6 — Operating Systems</div>
+        <div style="font-size:13px;color:#d8b4fe;margin-bottom:10px;">AICT_CH6-OS.pdf</div>
+        <a href="AICT_CH6-OS.pdf" target="_blank" rel="noopener" onclick="openIctPdf('AICT_CH6-OS.pdf')" style="display:inline-block;padding:6px 12px;background:#6b21a8;color:#faf5ff;border:1px solid #e9d5ff;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;">Open PDF</a>
+      </div>
+    </div>
+
+    <iframe id="ictMainPdfFrame" src="AICT-CH1.pdf" title="ICT Notes PDF Viewer" style="width:100%;height:300px;border:1px solid #c084fc;border-radius:8px;background:#240c4c;display:block;"></iframe>
+  </div>
+</div>
 
 <script>
-  (function(){
-    var targetBox = null;
-    var headings = document.querySelectorAll("h1,h2,h3,h4,div,section");
-    for (var i = 0; i < headings.length; i++) {
-      var el = headings[i];
-      if (el.children.length <= 6 && el.textContent && el.textContent.indexOf("INFORMATION & COMMUNICATION TECHNOLOGY") !== -1) {
-        targetBox = el.closest("section, article, .card, .box, .module") || el.parentElement;
-        if (targetBox && targetBox.textContent.indexOf("VIEW FIRST ASSIGNMENT") !== -1) break;
-      }
-    }
-    if (!targetBox) return;
+  function toggleIctNotesCard() {
+    var panel = document.getElementById("ictNotesDrawerPanel");
+    var btn = document.getElementById("ictCardToggleBtn");
+    if (!panel || !btn) return;
+    var isHidden = (panel.style.display === "none" || panel.style.display === "");
+    panel.style.display = isHidden ? "block" : "none";
+    btn.textContent = isHidden ? "HIDE ICT NOTES" : "SHOW ICT NOTES";
+  }
 
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "ict-toggle-btn";
-    btn.textContent = "Show ICT Notes";
-
-    var panel = document.createElement("div");
-    panel.className = "ict-notes-panel";
-
-    var files = [
-      { name: "AICT-CH1.pdf", label: "AICT-CH1.pdf" },
-      { name: "AICT-CH2.pdf", label: "AICT-CH2.pdf" },
-      { name: "AICT_CH6-OS.pdf", label: "AICT_CH6-OS.pdf" }
-    ];
-
-    var chips = document.createElement("div");
-    chips.className = "ict-chips-row";
-
-    var viewer = document.createElement("iframe");
-    viewer.className = "ict-pdf-frame";
-    viewer.src = files[0].name;
-    viewer.title = "ICT Notes Preview";
-
-    var allChips = [];
-    files.forEach(function(f, idx){
-      var a = document.createElement("a");
-      a.href = f.name;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.className = "ict-chip" + (idx === 0 ? " active-chip" : "");
-      a.textContent = f.label;
-      function selectDoc(){
-        viewer.src = f.name;
-        allChips.forEach(function(c){ c.classList.remove("active-chip"); });
-        a.classList.add("active-chip");
-      }
-      a.addEventListener("mouseenter", selectDoc);
-      a.addEventListener("click", selectDoc);
-      allChips.push(a);
-      chips.appendChild(a);
-    });
-
-    panel.appendChild(chips);
-    panel.appendChild(viewer);
-
-    btn.addEventListener("click", function(){
-      var isOpen = panel.classList.toggle("open");
-      btn.textContent = isOpen ? "Hide ICT Notes" : "Show ICT Notes";
-    });
-
-    targetBox.appendChild(btn);
-    targetBox.appendChild(panel);
-  })();
+  function openIctPdf(fileName) {
+    var frame = document.getElementById("ictMainPdfFrame");
+    var panel = document.getElementById("ictNotesDrawerPanel");
+    var btn = document.getElementById("ictCardToggleBtn");
+    if (panel) panel.style.display = "block";
+    if (btn) btn.textContent = "HIDE ICT NOTES";
+    if (frame) frame.src = fileName;
+  }
 </script>
+
 
 </div>
 
