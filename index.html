@@ -2228,7 +2228,51 @@ function checkOption(btn, isCorrect) {
   <button type="button" class="smh-menu-btn" onclick="smhOpenFeature('smh-steps')">Destination step 🪜</button>
   <button type="button" class="smh-menu-btn" onclick="smhOpenFeature('smh-achievements')">My achievement 💜</button>
   <button type="button" class="smh-menu-btn" onclick="smhOpenFeature('smh-journey')">My journey 💜</button>
-</aside>
+      <button type="button" class="smh-menu-btn" onclick="smhOpenFeature('smh-journey')">My journey 💜</button>
+
+      <div id="smh-purple-hub-box" style="margin-top:12px;padding:10px;border-radius:12px;background:linear-gradient(160deg,#240c4c 0%,#3b0764 100%);border:1px solid #a855f7;border-left:4px solid #c084fc;color:#f5f3ff;">
+        <div id="smh-hub-main">
+          <div style="font-weight:800;font-size:.86rem;letter-spacing:.4px;color:#e9d5ff;margin-bottom:8px;">PURPLE HUB EXTRAS</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <a href="#participation" onclick="return smhOpenHubView('participation')" style="display:flex;justify-content:space-between;align-items:center;padding:9px 10px;background:rgba(88,28,135,0.42);border:1px solid rgba(192,132,252,0.45);border-radius:9px;color:#faf5ff;text-decoration:none;font-weight:700;font-size:.82rem;">
+              <div>Participation</div>
+              <div>›</div>
+            </a>
+            <a href="#past-papers" onclick="return smhOpenHubView('papers')" style="display:flex;justify-content:space-between;align-items:center;padding:9px 10px;background:linear-gradient(135deg,#581c87,#7e22ce);border:1px solid #e9d5ff;border-radius:9px;color:#faf5ff;text-decoration:none;font-weight:800;font-size:.82rem;">
+              <div>Past Papers</div>
+              <div>›</div>
+            </a>
+          </div>
+        </div>
+        <div id="smh-hub-participation" style="display:none;">
+          <button type="button" onclick="smhHubBack()" style="background:#3b0764;color:#e9d5ff;border:1px solid rgba(192,132,252,0.5);border-radius:7px;padding:5px 9px;font-size:.78rem;font-weight:700;cursor:pointer;margin-bottom:8px;">← Back</button>
+          <div style="background:#1a0738;border:1px solid rgba(192,132,252,0.45);border-radius:9px;padding:9px;margin-bottom:8px;font-size:.78rem;">
+            <div style="font-weight:700;color:#faf5ff;">Poster Competition</div>
+            <div style="color:#e9d5ff;margin-top:4px;">I participate my college competition</div>
+            <div style="color:#d8b4fe;margin-top:4px;">poster_competition.jpg (private record)</div>
+          </div>
+          <div style="background:#1a0738;border:1px solid rgba(192,132,252,0.45);border-radius:9px;padding:9px;font-size:.78rem;">
+            <div style="font-weight:700;color:#faf5ff;">Dynamite — 안녕하세요</div>
+            <div style="color:#e9d5ff;margin-top:4px;">Bowed with annyeonghaseyo before Dynamite; everyone appreciated Korean culture.</div>
+          </div>
+        </div>
+        <div id="smh-hub-papers" style="display:none;">
+          <button type="button" onclick="smhHubBack()" style="background:#3b0764;color:#e9d5ff;border:1px solid rgba(192,132,252,0.5);border-radius:7px;padding:5px 9px;font-size:.78rem;font-weight:700;cursor:pointer;margin-bottom:8px;">← Back</button>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:.8rem;">
+            <a href="#economics" onclick="return smhOpenPaper('Economics','papers/economics_paper.jpg')" style="display:flex;justify-content:space-between;padding:8px 9px;background:#2e1065;border:1px solid rgba(192,132,252,0.4);border-radius:7px;color:#f5f3ff;text-decoration:none;"><div>Economics</div><div>›</div></a>
+            <a href="#pf" onclick="return smhOpenPaper('Programming Fundamentals','papers/pf_paper.jpg')" style="display:flex;justify-content:space-between;padding:8px 9px;background:#2e1065;border:1px solid rgba(192,132,252,0.4);border-radius:7px;color:#f5f3ff;text-decoration:none;"><div>Programming Fundamentals</div><div>›</div></a>
+            <a href="#english" onclick="return smhOpenPaper('Functional English','papers/english_term.jpg')" style="display:flex;justify-content:space-between;padding:8px 9px;background:#2e1065;border:1px solid rgba(192,132,252,0.4);border-radius:7px;color:#f5f3ff;text-decoration:none;"><div>Functional English</div><div>›</div></a>
+            <a href="#discrete" onclick="return smhOpenPaper('Discrete Structures','papers/discrete_paper.jpg')" style="display:flex;justify-content:space-between;padding:8px 9px;background:#2e1065;border:1px solid rgba(192,132,252,0.4);border-radius:7px;color:#f5f3ff;text-decoration:none;"><div>Discrete Structures</div><div>›</div></a>
+            <a href="#pak-study" onclick="return smhOpenPaper('Pakistan Studies','papers/pak_study.jpg')" style="display:flex;justify-content:space-between;padding:8px 9px;background:#2e1065;border:1px solid rgba(192,132,252,0.4);border-radius:7px;color:#f5f3ff;text-decoration:none;"><div>Pakistan Studies</div><div>›</div></a>
+          </div>
+        </div>
+        <div id="smh-hub-viewer" style="display:none;">
+          <button type="button" onclick="smhOpenHubView('papers')" style="background:#3b0764;color:#e9d5ff;border:1px solid rgba(192,132,252,0.5);border-radius:7px;padding:5px 9px;font-size:.78rem;font-weight:700;cursor:pointer;margin-bottom:8px;">← Back</button>
+          <div id="smh-viewer-title" style="font-weight:700;font-size:.82rem;color:#faf5ff;margin-bottom:6px;"></div>
+          <img id="smh-viewer-img" src="" alt="Past Paper" style="width:100%;height:auto;border-radius:7px;border:1px solid #c084fc;background:#1a0738;" />
+        </div>
+      </div>
+    </aside>
 
 <div class="smh-modal" id="smhModal">
   <div class="smh-card">
@@ -2416,20 +2460,6 @@ function checkOption(btn, isCorrect) {
 </script>
 <div id="smh-purple-hub-box" style="margin-top:12px;padding:12px;border-radius:12px;background:linear-gradient(160deg,#240c4c 0%,#3b0764 100%);border:1px solid #a855f7;border-left:4px solid #c084fc;color:#f5f3ff;box-shadow:0 10px 24px rgba(36,12,76,0.45);">
 
-  <div id="smh-hub-main">
-    <div style="font-weight:800;font-size:.94rem;letter-spacing:.5px;color:#e9d5ff;margin-bottom:10px;">💜 PURPLE HUB</div>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <a href="#participation" onclick="return smhOpenHubView('participation')" style="display:flex;justify-content:space-between;align-items:center;padding:11px 12px;background:rgba(255,255,255,0.06);border:1px solid rgba(192,132,252,0.45);border-radius:10px;color:#faf5ff;text-decoration:none;font-weight:700;font-size:.9rem;">
-        <div>🏆 Participation — Poster &amp; Dynamite</div>
-        <div style="color:#d8b4fe;">›</div>
-      </a>
-
-      <a href="#past-papers" onclick="return smhOpenHubView('papers')" style="display:flex;justify-content:space-between;align-items:center;padding:11px 12px;background:linear-gradient(135deg,#581c87,#7e22ce);border:1px solid #e9d5ff;border-radius:10px;color:#faf5ff;text-decoration:none;font-weight:800;font-size:.9rem;">
-        <div>📄 Past Papers 💜</div>
-        <div>›</div>
-      </a>
-    </div>
-  </div>
 
   <div id="smh-hub-participation" style="display:none;">
     <button type="button" onclick="smhHubBack()" style="background:rgba(255,255,255,0.08);color:#e9d5ff;border:1px solid rgba(192,132,252,0.45);border-radius:8px;padding:6px 10px;font-size:.82rem;font-weight:700;cursor:pointer;margin-bottom:10px;">← Back</button>
@@ -2467,7 +2497,8 @@ function checkOption(btn, isCorrect) {
   </div>
 
   <div id="smh-hub-viewer" style="display:none;">
-    <button type="button" onclick="smhOpenHubView('papers')" style="background:rgba(255,255,255,0.08);color:#e9d5ff;border:1px solid rgba(192,132,252,0.45);border-radius:8px;padding:6px 10px;font-size:.82rem;font-weight:700;cursor:pointer;margin-bottom:10px;">← Back to Papers</button>
+    <button type="button" onclick="smhOpenHubView('papers')" style="background:#3b0764;color:
+:#e9d5ff;border:1px solid rgba(192,132,252,0.45);border-radius:8px;padding:6px 10px;font-size:.82rem;font-weight:700;cursor:pointer;margin-bottom:10px;">← Back to Papers</button>
     <div id="smh-viewer-title" style="font-weight:700;font-size:.92rem;color:#faf5ff;margin-bottom:8px;"></div>
     <img id="smh-viewer-img" src="" alt="Past Paper" style="width:100%;height:auto;border-radius:8px;border:1px solid #c084fc;background:#1a0738;" />
   </div>
@@ -2475,34 +2506,9 @@ function checkOption(btn, isCorrect) {
 </div>
 
 <script>
-function smhHideAllHubViews() {
-  ["smh-hub-main", "smh-hub-participation", "smh-hub-papers", "smh-hub-viewer"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.style.display = "none";
-  });
-}
 
-function smhOpenHubView(view) {
-  smhHideAllHubViews();
-  var target = document.getElementById(view === "participation" ? "smh-hub-participation" : "smh-hub-papers");
-  if (target) target.style.display = "block";
-  return false;
-}
+  
 
-function smhHubBack() {
-  smhHideAllHubViews();
-  var main = document.getElementById("smh-hub-main");
-  if (main) main.style.display = "block";
-}
-
-function smhOpenPaper(title, src) {
-  smhHideAllHubViews();
-  document.getElementById("smh-viewer-title").textContent = title;
-  document.getElementById("smh-viewer-img").src = src;
-  document.getElementById("smh-hub-viewer").style.display = "block";
-  return false;
-}
-</script>
 
 
 </body>
